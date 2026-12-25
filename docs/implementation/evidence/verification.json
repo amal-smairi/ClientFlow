@@ -1,0 +1,247 @@
+{
+  "verifiedAt": "2026-11-24T13:43:52.731205+00:00",
+  "status": "PASS",
+  "scope": "Implemented delivery gates; full Zoho parity remains in progress.",
+  "sourceFiles": 622,
+  "sourceSha256": "7fffe045b4970298cc2644b09f69e711d3fa023ecc256b221ffadba4a71707c4",
+  "backend": {
+    "tests": 390,
+    "modules": [
+      {
+        "module": "analytics-service",
+        "tests": 36,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "auth-service",
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "crm-common",
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "customer-service",
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "integration-service",
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "inventory-service",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "marketing-service",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "notification-service",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "platform-service",
+        "tests": 124,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "sales-service",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "support-service",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "module": "workflow-service",
+        "tests": 40,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "staticAnalysis": [
+      {
+        "module": "analytics-service",
+        "findings": 0
+      },
+      {
+        "module": "api-gateway",
+        "findings": 0
+      },
+      {
+        "module": "auth-service",
+        "findings": 0
+      },
+      {
+        "module": "crm-common",
+        "findings": 0
+      },
+      {
+        "module": "customer-service",
+        "findings": 0
+      },
+      {
+        "module": "discovery-server",
+        "findings": 0
+      },
+      {
+        "module": "integration-service",
+        "findings": 0
+      },
+      {
+        "module": "inventory-service",
+        "findings": 0
+      },
+      {
+        "module": "marketing-service",
+        "findings": 0
+      },
+      {
+        "module": "notification-service",
+        "findings": 0
+      },
+      {
+        "module": "platform-service",
+        "findings": 0
+      },
+      {
+        "module": "sales-service",
+        "findings": 0
+      },
+      {
+        "module": "support-service",
+        "findings": 0
+      },
+      {
+        "module": "workflow-service",
+        "findings": 0
+      }
+    ],
+    "fullReactor": "python3 tools/maven_gate.py -o -B -ntp verify",
+    "fullReactorLogSha256": "ce16cfd48d985fe5bd31745880a000979785bec15597adfb464733c92f6cc6ca",
+    "subsequentAffectedGates": [
+      "Analytics36: MySQL LocalDateTime/Timestamp schedule tests +SpotBugs0",
+      "Platform124: MySQL-shaped create-recovery tests +SpotBugs0"
+    ],
+    "note": "Full reactor passed before two localized MySQL findings. Affected modules/common were reverified and their immutable runtime artifacts restarted."
+  },
+  "frontend": {
+    "lint": "PASS",
+    "behavioralTests": 55,
+    "testFiles": 19,
+    "productionBuild": "PASS",
+    "evidenceAuthority": "Final frontend agent execution report; browser evidence indexed separately."
+  },
+  "gateway": {
+    "requests": 606,
+    "journeys": [
+      {
+        "evidence": "core-journey.json",
+        "requests": 26,
+        "sha256": "3a1dff3237831ede9035795c2e9dc64a844b03e72f786797cc766df852dc423b"
+      },
+      {
+        "evidence": "communication-process-journey.json",
+        "requests": 26,
+        "sha256": "6031b196d5d7583b8b850a44aea37e7a73c5c76cbb6dbcce18b230b6b575f0f1"
+      },
+      {
+        "evidence": "platform-journey.json",
+        "requests": 39,
+        "sha256": "28b3c1745c207f0b050eafdbb42f200ad44deed70186581fa5b18f1e081e5d4f"
+      },
+      {
+        "evidence": "identity-smtp-journey.json",
+        "requests": 23,
+        "sha256": "7e94f41dc9a138633fbf799a5d92acb2bc2385b887953ce50f1c039349710c65"
+      },
+      {
+        "evidence": "forms-segments-exports-journey.json",
+        "requests": 50,
+        "sha256": "988ae90539577cadfb51c9e4110e0e4d2113b265211615bb9303f126767ac4c6"
+      },
+      {
+        "evidence": "role-permission-matrix.json",
+        "requests": 432,
+        "sha256": "21a73c10900ac965bbf6e1c5da73148d23889f1a81177b99d48aa8e2a826227f"
+      },
+      {
+        "evidence": "mcp-recovery-journey.json",
+        "requests": 10,
+        "sha256": "3220bc66de2d5c28b9dbdde754673aa4694ed34d7ff376c474a0cc7451538991"
+      }
+    ]
+  },
+  "mysql": {
+    "version": "8.0.45",
+    "namespace": "uniq_test_r_uniq_acceptance",
+    "gateway": "127.0.0.1:18080",
+    "normalDatabasePortUsed": false,
+    "clock": "mysql-utc-clock.json",
+    "backupRestore": "backup-restore-final.json",
+    "allApplicationServicesReady": true
+  },
+  "browser": {
+    "index": "frontend-evidence-index.md",
+    "limit": "Selected recorded journeys; REA completeness/redaction limits apply, not every control.",
+    "uiStepsByJourney": {
+      "frontend-workspace-desktop-release": 45,
+      "frontend-workspace-mobile-release": 6,
+      "frontend-webform-admin-release": 13,
+      "frontend-public-form-release": 8,
+      "frontend-segment-source-release": 17,
+      "frontend-webform-disabled-release": 4,
+      "frontend-scheduled-export-release": 17,
+      "frontend-tablet-release": 6,
+      "frontend-dark-release": 8
+    },
+    "totalRecordedUiSteps": 124,
+    "viewports": [
+      "1280x900 desktop",
+      "768x1024 tablet",
+      "390x844 mobile"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "sharedSecretScan": "shared-secret-scan.json",
+    "downloadLimit": "REA browser filesystem saves are disabled; matching UI-created CSV was verified separately via authenticated gateway."
+  },
+  "externalDelivery": "No real provider delivery. Auth SMTP used a localhost sink; integration and AI requests were sandbox/controlled fixtures.",
+  "originalCompanyDatabasesChanged": false,
+  "zohoRecordsChanged": false
+}

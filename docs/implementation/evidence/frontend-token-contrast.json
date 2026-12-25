@@ -1,0 +1,103 @@
+{
+  "checkedAt": "2026-11-24T10:09:33.187318+00:00",
+  "method": "WCAG 2.x relative luminance formula; normal-text minimum 4.5:1",
+  "scope": "Representative shared text-token pairs only. This is not a full accessibility, rendered-state, border, chart, or automated axe audit.",
+  "results": [
+    {
+      "theme": "light",
+      "use": "body",
+      "foreground": "#17191c",
+      "background": "#ffffff",
+      "ratio": 17.61,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "use": "muted on canvas",
+      "foreground": "#626671",
+      "background": "#ffffff",
+      "ratio": 5.74,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "use": "muted on nested",
+      "foreground": "#626671",
+      "background": "#f2f2f3",
+      "ratio": 5.13,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "use": "accent",
+      "foreground": "#5d2a1a",
+      "background": "#fbe1d1",
+      "ratio": 9.27,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "use": "primary button",
+      "foreground": "#ffffff",
+      "background": "#17191c",
+      "ratio": 17.61,
+      "normalTextAA": true
+    },
+    {
+      "theme": "light",
+      "use": "error",
+      "foreground": "#8d2028",
+      "background": "#fff4f3",
+      "ratio": 8.22,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "use": "body",
+      "foreground": "#f8f7f5",
+      "background": "#17191c",
+      "ratio": 16.45,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "use": "muted on surface",
+      "foreground": "#b0b1ba",
+      "background": "#212327",
+      "ratio": 7.38,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "use": "muted on nested",
+      "foreground": "#b0b1ba",
+      "background": "#2b2d32",
+      "ratio": 6.46,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "use": "accent",
+      "foreground": "#fbe1d1",
+      "background": "#493326",
+      "ratio": 9.41,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "use": "primary button",
+      "foreground": "#17191c",
+      "background": "#fbe1d1",
+      "ratio": 14.08,
+      "normalTextAA": true
+    },
+    {
+      "theme": "dark",
+      "use": "error",
+      "foreground": "#ffc5c7",
+      "background": "#3c2024",
+      "ratio": 9.87,
+      "normalTextAA": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "feature": "Home preferences",
+      "persistedAndRestored": true,
+      "staleWriteRejected": true
+    },
+    {
+      "feature": "Owner-scoped campaign queues",
+      "metadataReadOnly": true,
+      "sourceFilterAccepted": true,
+      "viewCustomizedInPlace": true
+    },
+    {
+      "feature": "Personal Blueprint jobs",
+      "sourceRequestSucceeded": true,
+      "responseFields": [
+        "content",
+        "number",
+        "size",
+        "totalElements",
+        "totalPages"
+      ]
+    }
+  ],
+  "originalPreferencesRestored": true,
+  "temporaryViewRemoved": true
+}

@@ -1,0 +1,20 @@
+package com.crm.platform.controller;
+import com.crm.common.records.*;import com.crm.common.records.store.*;import com.crm.common.security.*;import com.crm.common.api.*;import com.crm.common.events.DomainEvents;
+import org.springframework.transaction.annotation.Transactional;import org.springframework.web.bind.annotation.*;import org.springframework.http.*;import org.springframework.http.client.SimpleClientHttpRequestFactory;import org.springframework.web.client.*;import org.springframework.core.env.Environment;import javax.persistence.*;import java.util.*;
+@RestController @RequestMapping("/api/v1/platform/recycle-bin") @Transactional
+public class RecycleController {
+ @PersistenceContext private EntityManager em;private final DomainEvents events;private final RestTemplate http;private final String gateway;private final ModuleResolver modules;
+ public RecycleController(DomainEvents events,Environment env,ModuleResolver modules){this.modules=modules;this.events=events;SimpleClientHttpRequestFactory f=new SimpleClientHttpRequestFactory();f.setConnectTimeout(3000);f.setReadTimeout(5000);http=new RestTemplate(f);gateway=env.getProperty("CRM_GATEWAY_URL","http://localhost:8080");}
+ private static final List<String> CORE=Arrays.asList("leads","contacts","accounts","deals","activities","campaigns","tickets");
+ private HttpHeaders headers(){HttpHeaders h=new HttpHeaders();h.setBearerAuth(ActorContext.current().getBearerToken());return h;}
+ @GetMapping public List<Map<String,Object>> list(){ActorContext.requireAdmin();List<Map<String,Object>> out=new ArrayList<>();
+ List<StoredRecord> rows=em.createQuery("select r from StoredRecord r where r.companyId=:company and r.deleted=true order by r.deletedAt desc",StoredRecord.class).setParameter("company",ActorContext.current().getCompanyId()).setMaxResults(1000).getResultList();for(StoredRecord r:rows){Map<String,Object> item=new LinkedHashMap<>();item.put("module",r.getModule());item.put("id",r.getId());item.put("name",r.getDisplayName());item.put("deletedAt",r.getDeletedAt());out.add(item);}
+ for(String module:CORE){List<?> data=fetch("/api/v1/"+module+"/recycle-bin");for(Object value:data){Map<String,Object> row=new LinkedHashMap<>((Map<String,Object>)value);row.put("module",module.equals("tickets")?"cases":module);out.add(row);}}
+ for(Object value:fetch("/api/v1/inventory/recycle-bin"))out.add((Map<String,Object>)value);return out;
+ }
+ private List<?> fetch(String path){try{Object body=http.exchange(gateway+path,HttpMethod.GET,new HttpEntity<>(headers()),Object.class).getBody();if(body instanceof List)return (List<?>)body;throw new ApiException(503,"RECYCLE_BIN_UNAVAILABLE","A service returned an invalid recycle-bin response.");}catch(RestClientException e){throw new ApiException(503,"RECYCLE_BIN_UNAVAILABLE","Some recycle-bin services are unavailable. Retry when all services are running.");}}
+ @PostMapping("/{module}/{id}/restore") public Map<String,Object> restore(@PathVariable String module,@PathVariable long id){ActorContext.requireAdmin();String key=module.equals("cases")?"tickets":module;String path=null;if(CORE.contains(key))path="/api/v1/"+key+"/"+id+"/restore";else if(ModuleCatalog.isInventory(module))path="/api/v1/inventory/recycle-bin/"+module+"/"+id+"/restore";
+ if(path!=null){try{http.exchange(gateway+path,HttpMethod.POST,new HttpEntity<>(Collections.emptyMap(),headers()),Object.class);return Collections.singletonMap("id",id);}catch(HttpClientErrorException e){throw new ApiException(e.getRawStatusCode(),"RESTORE_REJECTED","This record cannot be restored.");}catch(RestClientException e){throw new ApiException(503,"RESTORE_UNAVAILABLE","The record service is unavailable.");}}
+ modules.get(module);StoredRecord r=em.find(StoredRecord.class,id,LockModeType.PESSIMISTIC_WRITE);if(r==null||!r.isDeleted()||!r.getCompanyId().equals(ActorContext.current().getCompanyId())||!r.getModule().equals(module))throw ApiException.notFound();r.setDeleted(false);r.setDeletedAt(null);events.publish(module,id,"RESTORED",Collections.emptyMap());return Collections.singletonMap("id",id);
+ }
+}

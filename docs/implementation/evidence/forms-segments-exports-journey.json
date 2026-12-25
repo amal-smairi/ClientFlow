@@ -1,0 +1,272 @@
+{
+  "runId": "060faaeb25",
+  "timestamp": "2026-11-24T13:33:56.344996+00:00",
+  "status": "PASS",
+  "database": "isolated MySQL test schemas",
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/webforms",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/webforms/11/publish",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/forms/<private-token>",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/public/forms/<private-token>",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/public/forms/<private-token>",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/public/forms/<private-token>",
+      "status": 202
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/public/forms/<private-token>",
+      "status": 202
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/public/forms/<private-token>",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/forms/<private-token>/submissions/<receipt>",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/forms/<private-token>/submissions/<receipt>",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/webforms/11/submissions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/leads/10",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/platform/records/webforms/11",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/forms/<private-token>",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/webforms/11/publish",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/forms/<private-token>",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/segments",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/segments/12/resolve",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/leads",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/segments/12/resolve",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/segments",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/webforms/11/disable",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/forms/<private-token>",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/public/forms/<private-token>",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/analytics/report-schedules",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/analytics/report-schedules/c6bb9d08-7af4-49f0-8359-9540db2467d3/runs",
+      "status": 202
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/analytics/report-schedules/c6bb9d08-7af4-49f0-8359-9540db2467d3/runs",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/8f043062-bb4f-46b7-b7b6-b6a76e3992c1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/8f043062-bb4f-46b7-b7b6-b6a76e3992c1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/8f043062-bb4f-46b7-b7b6-b6a76e3992c1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/8f043062-bb4f-46b7-b7b6-b6a76e3992c1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/8f043062-bb4f-46b7-b7b6-b6a76e3992c1/download",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/reports/3/export",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/analytics/report-schedules",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/auth/users/20/enabled",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/analytics/report-schedules/1b64875a-f53c-48a1-aeb7-d4b68fed7640/runs",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/7a27455f-5288-4f9b-bae3-a4523276c473",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/7a27455f-5288-4f9b-bae3-a4523276c473",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/7a27455f-5288-4f9b-bae3-a4523276c473",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/7a27455f-5288-4f9b-bae3-a4523276c473",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/7a27455f-5288-4f9b-bae3-a4523276c473",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/7a27455f-5288-4f9b-bae3-a4523276c473",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/scheduled-report-runs/7a27455f-5288-4f9b-bae3-a4523276c473/download",
+      "status": 409
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/analytics/report-schedules/1b64875a-f53c-48a1-aeb7-d4b68fed7640",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/analytics/report-schedules/c6bb9d08-7af4-49f0-8359-9540db2467d3",
+      "status": 204
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/analytics/report-schedules/c6bb9d08-7af4-49f0-8359-9540db2467d3/runs",
+      "status": 409
+    }
+  ],
+  "references": {
+    "formId": 11,
+    "publishedVersion": 1,
+    "submissionReceipt": "5f3d609c-3974-42df-b200-d21ad49ba163",
+    "webLeadId": 10,
+    "segmentId": 12,
+    "scheduleId": "c6bb9d08-7af4-49f0-8359-9540db2467d3",
+    "exportRunId": "8f043062-bb4f-46b7-b7b6-b6a76e3992c1"
+  },
+  "limits": [
+    "No external email/provider delivery is exercised.",
+    "Public capability tokens and submitted personal values are excluded from shared evidence.",
+    "Schedules are Admin-only local CSV exports."
+  ]
+}

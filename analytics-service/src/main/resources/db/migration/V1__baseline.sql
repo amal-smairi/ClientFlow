@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS reports (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(200) NOT NULL, type VARCHAR(50), description TEXT, data LONGTEXT,
+ created_by BIGINT, created_at DATETIME, company_id VARCHAR(50), updated_at DATETIME, is_deleted BOOLEAN NOT NULL DEFAULT FALSE,
+ deleted_at DATETIME, version BIGINT NOT NULL DEFAULT 0
+);

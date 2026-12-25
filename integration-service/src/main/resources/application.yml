@@ -1,0 +1,53 @@
+server:
+  port: 8088
+spring:
+  application:
+    name: integration-service
+  mail:
+    host: ${CRM_SMTP_HOST:localhost}
+    port: ${CRM_SMTP_PORT:587}
+    username: ${CRM_SMTP_USERNAME:}
+    password: ${CRM_SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+  datasource:
+    url: ${CRM_DATABASE_URL:jdbc:mysql://localhost:3306/integration_db?useSSL=false&serverTimezone=UTC}
+    username: ${CRM_DATABASE_USER:root}
+    password: ${CRM_DATABASE_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+eureka:
+  client:
+    service-url:
+      defaultZone: ${CRM_EUREKA_URL:http://localhost:8761/eureka/}
+app:
+  jwt:
+    secret: ${CRM_JWT_SECRET:}
+crm:
+  gateway-url: ${CRM_GATEWAY_URL:http://localhost:8080}
+  outbox:
+    enabled: false
+  integrations:
+    live-enabled: ${CRM_INTEGRATIONS_LIVE_ENABLED:false}
+    smtp:
+      from: ${CRM_SMTP_FROM:}
+    webhook-allowed-hosts: ${CRM_WEBHOOK_ALLOWED_HOSTS:}
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+app:
+  jwt:
+    secret: ${CRM_JWT_SECRET:uniq-crm-development-only-signing-key-not-for-production-64-bytes-2026}

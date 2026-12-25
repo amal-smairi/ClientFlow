@@ -1,0 +1,19 @@
+# Module metadata and custom records
+
+Admin metadata API:
+
+- GET/POST `/api/v1/platform/metadata/modules` (paged list; optional status filter).
+- GET/PUT `/{key}` reads/edits the draft. POST `/{key}/publish` creates an immutable version; POST `/{key}/archive` removes runtime availability while preserving schemas and record data. GET `/{key}/versions` reads snapshots. Echo `version` to reject stale updates.
+- Create/update accepts `{definition:{key,label,group,permission,fields,layouts,views,validationRules},version?}`. A full definition or a partial draft update is accepted; keys cannot change.
+
+Custom keys start with `x-`. They use existing CUSTOMERS, DEALS, CAMPAIGNS or TICKETS permission groups, signed company context, record ownership/sharing, field permissions, normal audit/outbox events and the same generic record APIs. A required scalar `name` field supplies display names. Published custom records live at `/api/v1/platform/records/{key}`; the resolver returns an IMPLEMENTED definition only for a published custom schema. Drafts do not change active behavior. Archiving preserves data and blocks runtime access until republished.
+
+Fields support text, textarea, email, tel, URL, number, currency, boolean, date, datetime, select, JSON, user, account and contact. Names are distinct lower camel-case identifiers; system/core fields and aliases differing only by case cannot be replaced. Select options are explicit. Scalar defaults apply when a value is absent; reference defaults are rejected until their scope can be validated during default application. Numeric values use exact decimals bounded by the existing DECIMAL(28,8) store (20 integer/8 fractional digits), with optional min/max. Text fields support length bounds; display names are limited to 300 characters. No regex, executable formulas, arbitrary code or SQL is accepted.
+
+Validation rule `condition` means reject-if: a true condition blocks save with its message. Bounded JSON AND/OR trees support EQ, NE, GT, GTE, LT, LTE, CONTAINS, STARTS_WITH, ENDS_WITH, IS_EMPTY and IS_NOT_EMPTY against declared typed fields. Unknown fields/operators, empty groups, non-scalar comparisons and malformed date/number values fail validation. Messages involving hidden fields are generalized. Rule execution occurs in the record transaction after canonical conversion/defaults. Required/default/type/range/select constraints are also enforced server-side.
+
+Published fields cannot be removed or change type through this API. Schema publication checks existing record JSON, including soft-deleted rows, before activation; incompatible records return a conflict with example IDs. Add optional fields, backfill, then make them required. Publication above 10,000 existing records requires a separate reviewed migration; it never silently truncates the compatibility review. Metadata publication takes the module lock; normal record mutations retain a shared schema lock so old-schema writes cannot race activation. Destructive schema/data migration is outside this API.
+
+Core keys store additional fields/layouts/view/rule metadata as METADATA_ONLY. The resolver continues returning the baseline core schema; extra core fields and core validation rules are not advertised as active. Layouts and metadata-defined shared views are normalized and versioned but remain CONFIGURATION_ONLY until the UI renderer adopts them. Ordinary personal saved views use their existing API. Import support is disabled in custom capabilities until the dynamic import path is verified.
+
+Tests cover schema bounds and unsafe definitions, active defaults/custom CRUD/filtering, draft/version isolation, owner/company access, field masking/search/write protection, publication conflicts, archived-data preservation and the distinction between custom runtime and core-only metadata. No existing MySQL data is modified by these tests; H2 schemas are isolated.

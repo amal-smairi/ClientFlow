@@ -1,0 +1,73 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      routes:
+        - id: customer-sample-data
+          uri: ${CUSTOMER_SERVICE_URI:lb://customer-service}
+          predicates:
+            - Path=/api/v1/setup/sample-data/customer
+        - id: sales-sample-data
+          uri: ${SALES_SERVICE_URI:lb://sales-service}
+          predicates:
+            - Path=/api/v1/setup/sample-data/sales
+        - id: related-record-tools
+          uri: ${PLATFORM_SERVICE_URI:lb://platform-service}
+          predicates:
+            - Path=/api/v1/platform/records/*/*/notes/**,/api/v1/platform/records/*/*/timeline,/api/v1/platform/records/*/*/attachments/**,/api/v1/platform/records/*/*/tags
+        - id: inventory-service
+          uri: ${INVENTORY_SERVICE_URI:lb://inventory-service}
+          predicates:
+            - Path=/api/v1/platform/records/products/**,/api/v1/platform/records/vendors/**,/api/v1/platform/records/price-books/**,/api/v1/platform/records/quotes/**,/api/v1/platform/records/sales-orders/**,/api/v1/platform/records/purchase-orders/**,/api/v1/platform/records/invoices/**,/api/v1/platform/records/pricing-rules/**,/api/v1/platform/records/product-configurations/**,/api/v1/platform/records/guided-selling/**,/api/v1/inventory/**
+        - id: auth-service
+          uri: ${AUTH_SERVICE_URI:lb://auth-service}
+          predicates:
+            - Path=/api/auth/**,/api/v1/auth/**
+        - id: customer-service
+          uri: ${CUSTOMER_SERVICE_URI:lb://customer-service}
+          predicates:
+            - Path=/api/customers/**,/api/leads/**,/api/activities/**,/api/notes/**,/api/v1/leads/**,/api/v1/contacts/**,/api/v1/accounts/**,/api/v1/activities/**,/api/v1/tasks/**,/api/v1/meetings/**,/api/v1/calls/**,/api/v1/lead-conversions/**
+        - id: sales-service
+          uri: ${SALES_SERVICE_URI:lb://sales-service}
+          predicates:
+            - Path=/api/deals/**,/api/opportunities/**,/api/followups/**,/api/v1/deals/**,/api/v1/pipelines/**,/api/v1/forecasts/**
+        - id: marketing-service
+          uri: ${MARKETING_SERVICE_URI:lb://marketing-service}
+          predicates:
+            - Path=/api/campaigns/**,/api/templates/**,/api/v1/campaigns/**,/api/v1/public/campaigns/unsubscribe
+        - id: support-service
+          uri: ${SUPPORT_SERVICE_URI:lb://support-service}
+          predicates:
+            - Path=/api/tickets/**,/api/v1/tickets/**
+        - id: analytics-service
+          uri: ${ANALYTICS_SERVICE_URI:lb://analytics-service}
+          predicates:
+            - Path=/api/analytics/**,/api/reports/**,/api/v1/analytics/**
+        - id: workflow-service
+          uri: ${WORKFLOW_SERVICE_URI:lb://workflow-service}
+          predicates:
+            - Path=/api/workflows/**,/api/v1/workflows/**
+        - id: integration-service
+          uri: ${INTEGRATION_SERVICE_URI:lb://integration-service}
+          predicates:
+            - Path=/api/integrations/**,/api/v1/integrations/**
+        - id: notification-service
+          uri: ${NOTIFICATION_SERVICE_URI:lb://notification-service}
+          predicates:
+            - Path=/api/notifications/**,/api/v1/notifications/**
+        - id: platform-service
+          uri: ${PLATFORM_SERVICE_URI:lb://platform-service}
+          predicates:
+            - Path=/api/v1/platform/**,/api/v1/public/**,/api/v1/operations/**
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true

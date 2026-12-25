@@ -1,0 +1,12 @@
+{
+  "name": "uniq-crm-reference-tools",
+  "private": true,
+  "description": "Isolated, pinned REA runtime for CRM reference observations.",
+  "scripts": {
+    "rea": "node_modules/node/bin/node node_modules/rea-agents/scripts/rea.mjs"
+  },
+  "devDependencies": {
+    "node": "24.22.1",
+    "rea-agents": "6.10.1"
+  }
+}

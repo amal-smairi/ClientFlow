@@ -1,0 +1,3797 @@
+{
+  "runId": "81b8c2cfbe",
+  "timestamp": "2026-11-24T13:30:14.894647+00:00",
+  "status": "PASS",
+  "database": "isolated MySQL test schemas",
+  "checks": [
+    {
+      "role": "SETUP",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "role": "SETUP",
+      "method": "GET",
+      "path": "/api/v1/platform/modules",
+      "status": 200
+    },
+    {
+      "role": "SETUP",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "role": "SETUP",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "role": "SETUP",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "role": "SETUP",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "role": "SETUP",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "role": "SETUP",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "role": "SETUP",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "role": "SETUP",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/modules",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/leads?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/contacts?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/accounts?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/deals?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/tasks?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/meetings?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/calls?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/campaigns?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/tickets?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/products?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/vendors?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/price-books?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/quotes?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/sales-orders?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/purchase-orders?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/invoices?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/pricing-rules?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/product-configurations?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/guided-selling?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/inquiries?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/solutions?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/services?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/appointments?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/documents?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/templates?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/segments?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/webforms?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/cadences?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/blueprints?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/approvals?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/journeys?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/custom-modules?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/x-fixtures-5f7d551596?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/modules",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/leads?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/leads/5",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/contacts?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/contacts/4",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/accounts?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/accounts/3",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/deals?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/deals/3",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/tasks?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/tasks/3",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/meetings?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/meetings/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/calls?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/calls/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/campaigns?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/campaigns/3",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/campaigns/3",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/tickets?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/tickets/3",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/tickets/3",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/products?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/products/9",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/products/9",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/vendors?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/vendors/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/vendors/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/price-books?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/price-books/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/price-books/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/quotes?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/quotes/10",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/sales-orders?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/sales-orders/11",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/purchase-orders?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/purchase-orders/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/purchase-orders/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/invoices?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/invoices/12",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/invoices/12",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/pricing-rules?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/pricing-rules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/pricing-rules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/product-configurations?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/product-configurations/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/product-configurations/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/guided-selling?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/guided-selling/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/guided-selling/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/inquiries?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/solutions?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/solutions/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/solutions/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/services?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/services/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/appointments?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/appointments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/documents?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/documents/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/templates?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/templates/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/templates/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/segments?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/segments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/segments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/webforms?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/webforms/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/webforms/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/cadences?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/cadences/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/cadences/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/blueprints?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/blueprints/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/blueprints/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/approvals?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/approvals/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/approvals/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/journeys?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/journeys/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/journeys/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/custom-modules?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/custom-modules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/custom-modules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/x-fixtures-5f7d551596?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/x-fixtures-5f7d551596/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SALES",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/auth/profiles",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/auth/organization-roles",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "GET",
+      "path": "/api/v1/platform/developer/settings",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/v1/platform/organization",
+      "status": 403
+    },
+    {
+      "role": "SALES",
+      "method": "PUT",
+      "path": "/api/auth/users/16/role",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/modules",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/leads?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/leads/5",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/contacts?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/contacts/4",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/accounts?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/accounts/3",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/deals?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/deals/3",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/deals/3",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/tasks?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/tasks/3",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/meetings?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/meetings/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/calls?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/calls/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/campaigns?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/campaigns/3",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/tickets?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/tickets/3",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/tickets/3",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/products?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/products/9",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/products/9",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/vendors?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/vendors/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/vendors/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/price-books?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/price-books/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/price-books/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/quotes?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/quotes/10",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/quotes/10",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/sales-orders?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/sales-orders/11",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/sales-orders/11",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/purchase-orders?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/purchase-orders/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/purchase-orders/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/invoices?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/invoices/12",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/invoices/12",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/pricing-rules?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/pricing-rules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/pricing-rules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/product-configurations?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/product-configurations/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/product-configurations/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/guided-selling?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/guided-selling/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/guided-selling/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/inquiries?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/solutions?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/solutions/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/solutions/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/services?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/services/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/appointments?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/appointments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/documents?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/documents/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/templates?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/templates/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/segments?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/segments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/webforms?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/webforms/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/cadences?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/cadences/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/cadences/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/blueprints?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/blueprints/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/blueprints/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/approvals?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/approvals/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/approvals/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/journeys?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/journeys/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/journeys/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/custom-modules?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/custom-modules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/custom-modules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/x-fixtures-5f7d551596?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/x-fixtures-5f7d551596/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "MARKETING",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/auth/profiles",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/auth/organization-roles",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "GET",
+      "path": "/api/v1/platform/developer/settings",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/v1/platform/organization",
+      "status": 403
+    },
+    {
+      "role": "MARKETING",
+      "method": "PUT",
+      "path": "/api/auth/users/17/role",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/modules",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/leads?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/leads/5",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/contacts?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/contacts/4",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/accounts?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/accounts/3",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/deals?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/deals/3",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/deals/3",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/tasks?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/tasks/3",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/meetings?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/meetings/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/calls?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/calls/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/campaigns?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/campaigns/3",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/campaigns/3",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/tickets?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/tickets/3",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/products?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/products/9",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/products/9",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/vendors?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/vendors/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/vendors/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/price-books?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/price-books/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/price-books/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/quotes?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/quotes/10",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/quotes/10",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/sales-orders?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/sales-orders/11",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/sales-orders/11",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/purchase-orders?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/purchase-orders/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/purchase-orders/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/invoices?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/invoices/12",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/invoices/12",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/pricing-rules?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/pricing-rules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/pricing-rules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/product-configurations?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/product-configurations/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/product-configurations/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/guided-selling?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/guided-selling/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/guided-selling/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/inquiries?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/solutions?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/solutions/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/services?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/services/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/appointments?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/appointments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/documents?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/documents/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/templates?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/templates/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/templates/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/segments?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/segments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/segments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/webforms?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/webforms/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/webforms/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/cadences?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/cadences/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/cadences/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/blueprints?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/blueprints/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/blueprints/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/approvals?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/approvals/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/approvals/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/journeys?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/journeys/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/journeys/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/custom-modules?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/custom-modules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/custom-modules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/x-fixtures-5f7d551596?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/x-fixtures-5f7d551596/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea?page=0&size=1",
+      "status": 200
+    },
+    {
+      "role": "SUPPORT",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/auth/profiles",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/auth/organization-roles",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "GET",
+      "path": "/api/v1/platform/developer/settings",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/v1/platform/organization",
+      "status": 403
+    },
+    {
+      "role": "SUPPORT",
+      "method": "PUT",
+      "path": "/api/auth/users/18/role",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/modules",
+      "status": 200
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/leads?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/leads/5",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/leads/5",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/contacts?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/contacts/4",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/contacts/4",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/accounts?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/accounts/3",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/accounts/3",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/deals?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/deals/3",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/deals/3",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/tasks?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/tasks/3",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/tasks/3",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/meetings?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/meetings/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/meetings/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/calls?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/calls/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/calls/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/campaigns?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/campaigns/3",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/campaigns/3",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/tickets?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/tickets/3",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/tickets/3",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/products?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/products/9",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/products/9",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/vendors?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/vendors/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/vendors/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/price-books?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/price-books/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/price-books/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/quotes?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/quotes/10",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/quotes/10",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/sales-orders?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/sales-orders/11",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/sales-orders/11",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/purchase-orders?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/purchase-orders/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/purchase-orders/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/invoices?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/invoices/12",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/invoices/12",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/pricing-rules?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/pricing-rules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/pricing-rules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/product-configurations?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/product-configurations/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/product-configurations/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/guided-selling?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/guided-selling/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/guided-selling/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/inquiries?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/solutions?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/solutions/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/solutions/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/services?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/services/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/services/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/appointments?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/appointments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/appointments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/documents?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/documents/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/documents/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/templates?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/templates/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/templates/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/segments?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/segments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/segments/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/webforms?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/webforms/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/webforms/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/cadences?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/cadences/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/cadences/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/blueprints?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/blueprints/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/blueprints/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/approvals?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/approvals/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/approvals/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/journeys?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/journeys/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/journeys/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/custom-modules?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/custom-modules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/custom-modules/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/x-fixtures-5f7d551596?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/x-fixtures-5f7d551596/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/x-fixtures-5f7d551596/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea?page=0&size=1",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "DELETE",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea/9223372036854775806",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/auth/profiles",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/auth/organization-roles",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "GET",
+      "path": "/api/v1/platform/developer/settings",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/v1/platform/organization",
+      "status": 403
+    },
+    {
+      "role": "USER",
+      "method": "PUT",
+      "path": "/api/auth/users/19/role",
+      "status": 403
+    }
+  ],
+  "matrix": [
+    {
+      "role": "ADMIN",
+      "module": "leads",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "contacts",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "accounts",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "deals",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "tasks",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "meetings",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "calls",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "campaigns",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "cases",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "products",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "vendors",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "price-books",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "quotes",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "sales-orders",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "purchase-orders",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "invoices",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "pricing-rules",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "product-configurations",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "guided-selling",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "inquiries",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "solutions",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "services",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "appointments",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "documents",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "templates",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "segments",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "webforms",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "cadences",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "blueprints",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "approvals",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "journeys",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "custom-modules",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "x-fixtures-5f7d551596",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "ADMIN",
+      "module": "x-fixtures-73dd3a93ea",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": true
+    },
+    {
+      "role": "SALES",
+      "module": "leads",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "contacts",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "accounts",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "deals",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "tasks",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "meetings",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "calls",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "campaigns",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "cases",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "products",
+      "readAllowed": true,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "vendors",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "price-books",
+      "readAllowed": true,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "quotes",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "sales-orders",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "purchase-orders",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "invoices",
+      "readAllowed": true,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "pricing-rules",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "product-configurations",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "guided-selling",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "inquiries",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "solutions",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "services",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "appointments",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "documents",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "templates",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "segments",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "webforms",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "cadences",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "blueprints",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "approvals",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "journeys",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "custom-modules",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "x-fixtures-5f7d551596",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SALES",
+      "module": "x-fixtures-73dd3a93ea",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "leads",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "contacts",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "accounts",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "deals",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "tasks",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "meetings",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "calls",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "campaigns",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "cases",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "products",
+      "readAllowed": true,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "vendors",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "price-books",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "quotes",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "sales-orders",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "purchase-orders",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "invoices",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "pricing-rules",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "product-configurations",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "guided-selling",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "inquiries",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "solutions",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "services",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "appointments",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "documents",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "templates",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "segments",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "webforms",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "cadences",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "blueprints",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "approvals",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "journeys",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "custom-modules",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "x-fixtures-5f7d551596",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "MARKETING",
+      "module": "x-fixtures-73dd3a93ea",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "leads",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "contacts",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "accounts",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "deals",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "tasks",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "meetings",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "calls",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "campaigns",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "cases",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "products",
+      "readAllowed": true,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "vendors",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "price-books",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "quotes",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "sales-orders",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "purchase-orders",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "invoices",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "pricing-rules",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "product-configurations",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "guided-selling",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "inquiries",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "solutions",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "services",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "appointments",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "documents",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "templates",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "segments",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "webforms",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "cadences",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "blueprints",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "approvals",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "journeys",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "custom-modules",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "x-fixtures-5f7d551596",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "SUPPORT",
+      "module": "x-fixtures-73dd3a93ea",
+      "readAllowed": true,
+      "writeModuleAllowed": true,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "leads",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "contacts",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "accounts",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "deals",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "tasks",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "meetings",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "calls",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "campaigns",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "cases",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "products",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "vendors",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "price-books",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "quotes",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "sales-orders",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "purchase-orders",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "invoices",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "pricing-rules",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "product-configurations",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "guided-selling",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "inquiries",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "solutions",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "services",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "appointments",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "documents",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "templates",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "segments",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "webforms",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "cadences",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "blueprints",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "approvals",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "journeys",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "custom-modules",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "x-fixtures-5f7d551596",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    },
+    {
+      "role": "USER",
+      "module": "x-fixtures-73dd3a93ea",
+      "readAllowed": false,
+      "writeModuleAllowed": false,
+      "deleteModuleAllowed": false
+    }
+  ],
+  "limits": [
+    "This checks module and administrative boundaries; ownership/hierarchy/sharing/field-level cases have separate backend and journey evidence.",
+    "Denied mutation probes use real core journey IDs when available; unseeded modules use nonexistent IDs and accept restricted/not-found responses.",
+    "Export controls are not inferred from read permission tests."
+  ]
+}

@@ -1,0 +1,111 @@
+global:
+  mysql:
+    host: mysql
+    port: 3306
+    jdbcQuery: "useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+  kafka:
+    bootstrapServers: kafka:9092
+    securityProtocol: PLAINTEXT
+    saslMechanism: ""
+    saslJaasSecretName: ""
+    saslJaasSecretKey: sasl-jaas-config
+  eureka:
+    url: http://discovery-server:8761/eureka/
+  gatewayUrl: http://api-gateway:8080
+
+secretName: crm-secrets
+domainEventsTopic: crm.domain-events
+image:
+  tag: local
+  pullPolicy: IfNotPresent
+javaToolOptions: "-XX:InitialRAMPercentage=20.0 -XX:MaxRAMPercentage=60.0"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 384Mi
+
+services:
+  - name: discovery-server
+    port: 8761
+    image: crm/discovery-server
+    database: ""
+    consumer: false
+  - name: api-gateway
+    port: 8080
+    image: crm/api-gateway
+    database: ""
+    consumer: false
+  - name: auth-service
+    port: 8081
+    image: crm/auth-service
+    database: auth_db
+    databaseUrlEnv: AUTH_DB_URL
+    consumer: false
+  - name: customer-service
+    port: 8082
+    image: crm/customer-service
+    database: customer_db
+    databaseUrlEnv: CUSTOMER_DB_URL
+    consumer: false
+  - name: sales-service
+    port: 8083
+    image: crm/sales-service
+    database: sales_db
+    databaseUrlEnv: SALES_DB_URL
+    consumer: false
+  - name: marketing-service
+    port: 8084
+    image: crm/marketing-service
+    database: marketing_db
+    databaseUrlEnv: CRM_MARKETING_DB_URL
+    consumer: false
+  - name: support-service
+    port: 8085
+    image: crm/support-service
+    database: support_db
+    databaseUrlEnv: CRM_SUPPORT_DB_URL
+    consumer: false
+  - name: analytics-service
+    port: 8086
+    image: crm/analytics-service
+    database: analytics_db
+    databaseUrlEnv: CRM_ANALYTICS_DB_URL
+    consumer: false
+  - name: workflow-service
+    port: 8087
+    image: crm/workflow-service
+    database: workflow_db
+    databaseUrlEnv: CRM_DATABASE_URL
+    consumer: true
+  - name: integration-service
+    port: 8088
+    image: crm/integration-service
+    database: integration_db
+    databaseUrlEnv: CRM_DATABASE_URL
+    consumer: false
+  - name: notification-service
+    port: 8089
+    image: crm/notification-service
+    database: notification_db
+    databaseUrlEnv: CRM_DATABASE_URL
+    consumer: true
+  - name: platform-service
+    port: 8090
+    image: crm/platform-service
+    database: crm_platform
+    databaseUrlEnv: PLATFORM_SERVICE_DB_URL
+    consumer: false
+  - name: inventory-service
+    port: 8091
+    image: crm/inventory-service
+    database: crm_inventory
+    databaseUrlEnv: INVENTORY_SERVICE_DB_URL
+    consumer: false
+  - name: frontend
+    port: 8080
+    image: crm/frontend
+    database: ""
+    consumer: false

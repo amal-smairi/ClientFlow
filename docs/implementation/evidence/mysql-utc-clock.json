@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-11-24T12:16:02.122204+00:00",
+  "status": "PASS",
+  "database": "isolated MySQL8.0.45 test schemas",
+  "jvmTimeZone": "Asia/Kolkata",
+  "sessionTimeZone": "+00:00",
+  "databaseClockOffsetSeconds": 0,
+  "configurer": "actual auth Hikari BeanPostProcessor",
+  "bindings": [
+    "Timestamp.valueOf(UTC LocalDateTime)",
+    "setObject(LocalDateTime)"
+  ],
+  "columns": [
+    "TIMESTAMP(6)",
+    "DATETIME(6)"
+  ],
+  "preparedStatements": [
+    "client",
+    "server"
+  ],
+  "storedAndReadback": "2026-11-24 10:15:30 unchanged",
+  "checks": [
+    "PASS: UTC text and readback preserved; JVM=Asia/Kolkata; serverPrepared=false",
+    "PASS: UTC text and readback preserved; JVM=Asia/Kolkata; serverPrepared=true"
+  ],
+  "limits": [
+    "No existing CRM data changed. UTC LocalDateTime is the explicit database wall-clock contract."
+  ]
+}

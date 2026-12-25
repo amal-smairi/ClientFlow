@@ -1,0 +1,14 @@
+package db.migration;
+import java.sql.*;
+import org.flywaydb.core.api.migration.*;
+public class V3__profiles_roles_and_sharing extends BaseJavaMigration {
+ @Override public void migrate(Context context)throws Exception {Connection c=context.getConnection();add(c,"profile_id");add(c,"organization_role_id");try(Statement s=c.createStatement()){
+  s.execute("CREATE TABLE IF NOT EXISTS identity_access_profiles(id BIGINT AUTO_INCREMENT PRIMARY KEY,company_id VARCHAR(36) NOT NULL,name VARCHAR(100) NOT NULL,description VARCHAR(1000),permissions_json TEXT NOT NULL,field_permissions_json TEXT NOT NULL,is_deleted BOOLEAN NOT NULL DEFAULT FALSE,created_by BIGINT,created_at DATETIME(6),updated_at DATETIME(6),row_version BIGINT NOT NULL DEFAULT 0)");
+  s.execute("CREATE TABLE IF NOT EXISTS identity_organization_roles(id BIGINT AUTO_INCREMENT PRIMARY KEY,company_id VARCHAR(36) NOT NULL,name VARCHAR(100) NOT NULL,parent_id BIGINT,is_deleted BOOLEAN NOT NULL DEFAULT FALSE,created_by BIGINT,created_at DATETIME(6),updated_at DATETIME(6),row_version BIGINT NOT NULL DEFAULT 0)");
+  s.execute("CREATE TABLE IF NOT EXISTS identity_sharing_defaults(company_id VARCHAR(36) PRIMARY KEY,configuration_json TEXT NOT NULL,row_version BIGINT NOT NULL DEFAULT 0)");
+  s.execute("CREATE TABLE IF NOT EXISTS identity_access_audit(id BIGINT AUTO_INCREMENT PRIMARY KEY,company_id VARCHAR(36) NOT NULL,actor_id BIGINT NOT NULL,action VARCHAR(40) NOT NULL,target_type VARCHAR(30) NOT NULL,target_id BIGINT,before_json TEXT,after_json TEXT,created_at DATETIME(6) NOT NULL)");
+ }
+ index(c,"users","idx_user_access_profile","company_id,profile_id");index(c,"users","idx_user_org_role","company_id,organization_role_id");index(c,"identity_access_profiles","idx_profile_company","company_id,is_deleted");index(c,"identity_organization_roles","idx_org_role_company","company_id,is_deleted,parent_id");index(c,"identity_access_audit","idx_access_audit_company","company_id,created_at");}
+ private void add(Connection c,String column)throws SQLException {boolean exists=false;try(ResultSet fields=c.getMetaData().getColumns(c.getCatalog(),null,null,null)){while(fields.next())if("users".equalsIgnoreCase(fields.getString("TABLE_NAME"))&&column.equalsIgnoreCase(fields.getString("COLUMN_NAME"))){exists=true;break;}}if(!exists)try(Statement s=c.createStatement()){s.execute("ALTER TABLE users ADD COLUMN "+column+" BIGINT");}}
+ private void index(Connection c,String table,String name,String columns)throws SQLException {boolean exists=false;try(ResultSet indexes=c.getMetaData().getIndexInfo(c.getCatalog(),null,table,false,false)){while(indexes.next())if(name.equalsIgnoreCase(indexes.getString("INDEX_NAME"))){exists=true;break;}}if(!exists)try(Statement s=c.createStatement()){s.execute("CREATE INDEX "+name+" ON "+table+"("+columns+")");}}
+}

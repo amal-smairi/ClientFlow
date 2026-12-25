@@ -1,0 +1,44 @@
+{
+  "scope": "Sampled shared desktop CRM controls; not every geometry/a11y state.",
+  "metrics": {
+    "badge": {
+      "fontSize": "10px",
+      "height": 24,
+      "width": 72.515625
+    },
+    "heading": {
+      "fontSize": "26px",
+      "height": 31.1953125,
+      "width": 235.796875
+    },
+    "input": {
+      "fontSize": "14px",
+      "height": 40,
+      "width": 150
+    },
+    "primaryButton": {
+      "fontSize": "14px",
+      "height": 36,
+      "width": 141.6484375
+    },
+    "sidebar": {
+      "fontSize": "14px",
+      "height": 720,
+      "width": 240
+    },
+    "tableRow": {
+      "fontSize": "14px",
+      "height": 45,
+      "width": 1190.390625
+    },
+    "topbar": {
+      "fontSize": "14px",
+      "height": 48,
+      "width": 1040
+    },
+    "viewport": {
+      "height": 720,
+      "width": 1280
+    }
+  }
+}

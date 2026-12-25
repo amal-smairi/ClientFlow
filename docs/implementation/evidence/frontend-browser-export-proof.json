@@ -1,0 +1,24 @@
+{
+  "runId": "4cc0688e-3961-49e5-8258-91570d6933b4",
+  "observedReceipt": {
+    "Run ID": "4cc0688e-3961-49e5-8258-91570d6933b4",
+    "Scheduled for": "24 Nov 2026, 7:11 pm",
+    "Available at": "24 Nov 2026, 7:11 pm",
+    "Attempts": "1",
+    "Export rows": "1",
+    "Source records": "3",
+    "File size": "46 bytes",
+    "SHA-256": "30674c4f9d58bb65c0934fc483bf6b9242498704da6dc7161591d5ca5f0ffe45"
+  },
+  "fixtureScheduleState": "PAUSED_AFTER_ACCEPTANCE",
+  "browserDownloadedFilePresent": false,
+  "browserDownloadLimitation": "REA6.10.1 disables/cancels browser file downloads by design. The UI download action completed, but no filesystem download is claimed.",
+  "independentDownload": {
+    "method": "Authenticated gateway GET for the same UI-created completed run",
+    "httpStatus": 200,
+    "byteCount": 46,
+    "sha256": "30674c4f9d58bb65c0934fc483bf6b9242498704da6dc7161591d5ca5f0ffe45",
+    "matchesUiReceipt": true,
+    "artifact": "frontend-ui-run-export.csv"
+  }
+}

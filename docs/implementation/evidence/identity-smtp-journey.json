@@ -1,0 +1,131 @@
+{
+  "runId": "8f9ba5169a",
+  "timestamp": "2026-11-24T13:29:24.652186+00:00",
+  "status": "PASS",
+  "database": "isolated MySQL test schemas",
+  "transport": "localhost SMTP sink127.0.0.1:11025; no external relay",
+  "fixtureMessagesReceived": 2,
+  "parallelValidLogins": 4,
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/mail-status",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/invitations",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/invitations/accept",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/invitations/accept",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/invitations",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/forgot-password",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/forgot-password",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/reset-password",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/reset-password",
+      "status": 400
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/leads?size=1",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/mail-status",
+      "status": 200
+    }
+  ],
+  "limits": [
+    "Only isolated fixture credentials were changed.",
+    "Raw messages and single-use tokens remain private under ignored .runtime/.",
+    "This verifies SMTP acceptance and application token behavior, not delivery to a live mailbox."
+  ]
+}

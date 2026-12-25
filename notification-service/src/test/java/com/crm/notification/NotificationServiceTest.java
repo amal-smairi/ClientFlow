@@ -1,0 +1,28 @@
+package com.crm.notification;
+import com.crm.common.api.ApiException;
+import com.crm.common.security.*;
+import com.crm.notification.client.IntegrationClient;
+import com.crm.notification.client.UserDirectoryClient;
+import com.crm.notification.entity.Notification;
+import com.crm.notification.repository.NotificationRepository;
+import com.crm.notification.service.NotificationService;
+import org.junit.jupiter.api.*;
+import java.util.*;
+import java.util.concurrent.Callable;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+class NotificationServiceTest {
+    private ActorContext.Scope scope;private NotificationRepository repository;private IntegrationClient integration;private NotificationService service;private UserDirectoryClient directory;
+    @BeforeEach void setup() throws Exception{scope=ActorContext.with(new Actor(7,"company-a",Collections.singleton("ROLE_USER"),Collections.emptySet(),"test"));repository=mock(NotificationRepository.class);integration=mock(IntegrationClient.class);SystemDelegation delegation=mock(SystemDelegation.class);when(delegation.call(anyString(),any())).thenAnswer(i->((Callable<?>)i.getArgument(1)).call());directory=mock(UserDirectoryClient.class);Map<String,Object> activeUser=new HashMap<>();activeUser.put("id",7L);activeUser.put("enabled",true);activeUser.put("companyId","company-a");when(directory.users("company-a")).thenReturn(Collections.singletonList(activeUser));service=new NotificationService(repository,integration,delegation,directory);when(repository.findByCompanyIdAndIdempotencyKey(anyString(),anyString())).thenReturn(Optional.empty());when(repository.saveAndFlush(any())).thenAnswer(i->{Notification n=i.getArgument(0);n.setId(31L);return n;});when(repository.save(any())).thenAnswer(i->i.getArgument(0));}
+    @AfterEach void close(){scope.close();}
+    private Notification own(){Notification n=new Notification();n.setType(Notification.NotificationType.IN_APP);n.setTitle("Reminder");n.setMessage("Follow up");n.setRecipientUserId(7L);return n;}
+    @Test void listsOnlyCurrentCompanyAndUser(){when(repository.findByCompanyIdAndRecipientUserIdAndIsDeletedFalseOrderByCreatedAtDesc("company-a",7L)).thenReturn(Collections.emptyList());service.getUserNotifications(7L);verify(repository).findByCompanyIdAndRecipientUserIdAndIsDeletedFalseOrderByCreatedAtDesc("company-a",7L);}
+    @Test void cannotReadOrMarkAnotherUsersNotifications(){assertEquals(403,assertThrows(ApiException.class,()->service.getUserNotifications(8L)).getStatus());Notification other=own();other.setRecipientUserId(8L);when(repository.findByIdAndCompanyIdAndIsDeletedFalse(2L,"company-a")).thenReturn(Optional.of(other));assertEquals(403,assertThrows(ApiException.class,()->service.markAsRead(2L)).getStatus());verify(repository,never()).save(any());}
+    @Test void foreignCompanyRecordIsNotFound(){when(repository.findByIdAndCompanyIdAndIsDeletedFalse(9L,"company-a")).thenReturn(Optional.empty());assertEquals(404,assertThrows(ApiException.class,()->service.markAsRead(9L)).getStatus());}
+    @Test void forgedCompanyCannotBeSaved(){Notification n=own();n.setCompanyId("company-b");assertEquals(403,assertThrows(ApiException.class,()->service.sendNotification(n)).getStatus());verifyNoInteractions(repository);}
+    @Test void inAppDeliveryBecomesDeliveredOnlyAfterPersistence(){Notification saved=service.sendNotification(own());assertEquals(Notification.NotificationStatus.DELIVERED,saved.getStatus());assertEquals("company-a",saved.getCompanyId());assertNotNull(saved.getSentAt());verifyNoInteractions(integration);}
+    @Test void emailUsesIntegrationReceiptAndKeepsSandboxStatus(){try(ActorContext.Scope ignored=ActorContext.with(new Actor(1,"company-a",Collections.singleton("ROLE_ADMIN"),Collections.emptySet(),"admin"))){Notification n=own();n.setType(Notification.NotificationType.EMAIL);n.setRecipientEmail("customer@example.invalid");when(integration.sendEmail(anyMap())).thenReturn(Collections.singletonMap("status","SANDBOX_VALIDATED"));Notification saved=service.sendNotification(n);assertEquals(Notification.NotificationStatus.SANDBOX_VALIDATED,saved.getStatus());assertNull(saved.getSentAt());verify(integration).sendEmail(anyMap());}}
+    @Test void accessRequestRoutesOnlyToCompanyAdministrator(){Map<String,Object> admin=new HashMap<>();admin.put("id",1L);admin.put("enabled",true);admin.put("roles",Collections.singletonList("ROLE_ADMIN"));when(directory.users("company-a")).thenReturn(Collections.singletonList(admin));Notification saved=service.requestAccess("Please grant sales access");assertEquals(1L,saved.getRecipientUserId());assertEquals("company-a",saved.getCompanyId());assertEquals(Notification.NotificationStatus.DELIVERED,saved.getStatus());}
+    @Test void legacyBackfillIsDryRunByDefaultAndRestrictedToVerifiedRecipients(){try(ActorContext.Scope ignored=ActorContext.with(new Actor(1,"company-a",Collections.singleton("ROLE_ADMIN"),Collections.emptySet(),"admin"))){when(repository.countByCompanyIdIsNullAndRecipientUserIdIn(Collections.singletonList(7L))).thenReturn(3L);Map<String,Object> result=service.backfillLegacy(true);assertEquals(3L,result.get("eligible"));assertEquals(0L,result.get("updated"));verify(repository,never()).scopeLegacy(anyString(),anyCollection());}}
+    @Test void unsupportedSmsDoesNotPretendDelivery(){try(ActorContext.Scope ignored=ActorContext.with(new Actor(1,"company-a",Collections.singleton("ROLE_ADMIN"),Collections.emptySet(),"admin"))){Notification n=own();n.setType(Notification.NotificationType.SMS);assertThrows(ApiException.class,()->service.sendNotification(n));}verifyNoInteractions(repository,integration);}
+}

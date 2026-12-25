@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "stage": "pre-final-migration isolated backup",
+  "schemas": 11,
+  "allTableRowCountsReconciled": true,
+  "writers": "All twelve isolated application processes exited before the snapshot.",
+  "storageScope": "SQL only; separate file-volume recovery remains an operational gate.",
+  "originalDatabasesTouched": false
+}

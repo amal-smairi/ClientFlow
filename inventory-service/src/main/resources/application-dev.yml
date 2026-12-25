@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    username: root
+    password: ''
+app:
+  jwt:
+    secret: uniq-crm-development-only-signing-key-not-for-production-64-bytes-2026

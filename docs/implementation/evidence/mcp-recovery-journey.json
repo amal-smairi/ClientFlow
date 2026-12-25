@@ -1,0 +1,64 @@
+{
+  "runId": "86b8a2a46b",
+  "timestamp": "2026-11-24T13:37:49.797238+00:00",
+  "status": "PASS",
+  "database": "isolated MySQL test schemas",
+  "scenario": "Committed source create with simulated lost acknowledgement; same-key MCP retry recovers exactly one source record.",
+  "operationId": "8873dec1-3a9d-49d7-bc93-fa81f2e62311",
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/developer/settings",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/platform/developer/settings",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/developer/mcp",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/developer/mcp",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/leads?filter=%7B%22field%22%3A+%22email%22%2C+%22operator%22%3A+%22EQ%22%2C+%22value%22%3A+%22mcp-86b8a2a46b%40uniq-acceptance.invalid%22%7D",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/developer/operations/8873dec1-3a9d-49d7-bc93-fa81f2e62311",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/developer/settings",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/platform/developer/settings",
+      "status": 200
+    }
+  ],
+  "limits": [
+    "Fault injection changes only the private fixture receipt, not existing CRM data.",
+    "Developer settings are restored after the check."
+  ]
+}

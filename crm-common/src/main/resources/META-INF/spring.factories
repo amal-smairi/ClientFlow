@@ -1,0 +1,1 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.crm.common.config.MySqlUtcDataSourceConfiguration,com.crm.common.config.CrmAutoConfiguration,com.crm.common.events.DomainEventKafkaConfiguration

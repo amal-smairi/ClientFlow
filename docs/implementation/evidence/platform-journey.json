@@ -1,0 +1,216 @@
+{
+  "runId": "73dd3a93ea",
+  "timestamp": "2026-11-24T13:29:13.203823+00:00",
+  "status": "PASS",
+  "database": "isolated restored MySQL 8.0 test schemas",
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/imports",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/imports",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/imports/ef578faa-e674-4516-9f39-a331cc3decba",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/imports/ef578faa-e674-4516-9f39-a331cc3decba",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/imports/ef578faa-e674-4516-9f39-a331cc3decba/items",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/leads/6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/views/leads",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/views/leads",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/metadata/modules",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/metadata/modules/x-fixtures-73dd3a93ea/publish",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea/4",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea?filter=%7B%22field%22%3A+%22amount%22%2C+%22operator%22%3A+%22GT%22%2C+%22value%22%3A+%22200.12%22%7D",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/metadata/modules",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/tags",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/platform/records/leads/6/tags",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/leads/6/notes",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/leads/6/attachments",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/records/leads/6/attachments/1/content",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/records/leads/6/timeline",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/contacts",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/services",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/appointments",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/appointments",
+      "status": 409
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/platform/records/appointments/6",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/developer/query",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/developer/mcp",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/intelligence/summary",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/intelligence/extract",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/integrations/connections/LLM",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/intelligence/assist",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/intelligence/assist",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/intelligence/assist",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/x-fixtures-73dd3a93ea",
+      "status": 400
+    }
+  ],
+  "references": {
+    "importId": "ef578faa-e674-4516-9f39-a331cc3decba",
+    "importedLeadId": 6,
+    "module": "x-fixtures-73dd3a93ea",
+    "assetId": 4,
+    "appointmentId": 6,
+    "aiReceiptId": "891a3106-741f-41f4-b13e-459c8e865e27"
+  },
+  "limits": [
+    "No original CRM or Zoho data changed.",
+    "Provider assistance validated in sandbox with no live requests.",
+    "Custom schemas do not imply custom-field support in core services or imports."
+  ]
+}

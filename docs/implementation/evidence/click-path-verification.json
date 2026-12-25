@@ -1,0 +1,181 @@
+{
+  "checkedAt": "2026-11-24T15:13:19.536170+00:00",
+  "scope": "Integrated follow-up to the live page/control audit; earlier baseline evidence remains separate.",
+  "fullParityAccepted": false,
+  "reference": {
+    "mainSidebarEntries": 31,
+    "observedStates": 114,
+    "allControlsExercised": false,
+    "inventory": "../zoho-page-inventory.json",
+    "report": "../ZOHO_COMPARISON.md",
+    "noBusinessRecordsSaved": true,
+    "aiTermsAccepted": false,
+    "externalProvidersActivated": false,
+    "originalTabRestored": true,
+    "temporaryReferenceTabsClosed": true
+  },
+  "backend": {
+    "command": "python3 tools/maven_gate.py verify",
+    "result": "passed",
+    "reactorEntries": 15,
+    "tests": 401,
+    "modules": {
+      "analytics-service": {
+        "tests": 36,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "auth-service": {
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "crm-common": {
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "customer-service": {
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "integration-service": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "inventory-service": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "marketing-service": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "notification-service": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "platform-service": {
+        "tests": 132,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sales-service": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "support-service": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "workflow-service": {
+        "tests": 42,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "spotbugs": {
+      "analytics-service": 0,
+      "api-gateway": 0,
+      "auth-service": 0,
+      "crm-common": 0,
+      "customer-service": 0,
+      "discovery-server": 0,
+      "integration-service": 0,
+      "inventory-service": 0,
+      "marketing-service": 0,
+      "notification-service": 0,
+      "platform-service": 0,
+      "sales-service": 0,
+      "support-service": 0,
+      "workflow-service": 0
+    },
+    "privateLog": ".runtime/click-path-full-reactor-verify.log"
+  },
+  "frontend": {
+    "command": "npm --prefix frontend test -- --maxWorkers=1 --minWorkers=1",
+    "result": "passed",
+    "tests": 122,
+    "files": 25,
+    "privateLog": ".runtime/click-path-frontend-tests-final.log",
+    "lint": {
+      "command": "npm --prefix frontend run lint",
+      "result": "passed"
+    },
+    "build": {
+      "command": "npm --prefix frontend run build",
+      "result": "passed",
+      "privateLog": ".runtime/click-path-frontend-build-final.log"
+    }
+  },
+  "browser": {
+    "command": "tools/rea/node_modules/node/bin/node tools/acceptance_click_paths.mjs",
+    "runtime": "Pinned Node 24 and Playwright from isolated REA 6.10.1 installation",
+    "result": "passed",
+    "scenarios": 12,
+    "sidebarDestinations": 55,
+    "observedButtonLabels": 573,
+    "allObservedButtonsExecuted": false,
+    "mainAlerts": 0,
+    "pageErrors": 0,
+    "viewportSamples": [
+      {
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "width": 820,
+        "height": 1180
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "evidence": "click-path-browser-acceptance.json",
+    "privateLog": ".runtime/click-path-browser-acceptance-final.log",
+    "temporaryRecordsRemoved": 5,
+    "temporaryViewsRemoved": 2,
+    "originalPreferencesRestored": true
+  },
+  "runtime": {
+    "preview": "http://127.0.0.1:5173/dashboard",
+    "gateway": "http://127.0.0.1:18080",
+    "mysqlPort": 13306,
+    "namespace": "uniq_test_r_uniq_acceptance",
+    "verifiedJarsRestarted": true,
+    "postRestartApiSmoke": "click-path-api-smoke.json",
+    "postRestartApiResult": "passed",
+    "originalApplicationDatabasesChanged": false,
+    "platformBackupBeforeV18": true,
+    "realExternalDeliveryEnabled": false
+  },
+  "dimensions": "click-path-control-dimensions.json",
+  "limits": [
+    "Observation is not execution of every reference control/state.",
+    "All advanced Setup, permission, loading, empty, error and destructive variations have not been executed.",
+    "Manager/shared Home and queues, full reporting/dashboard builders, mass actions and multiple integrations remain open.",
+    "Unsaved-record protection covers intercepted internal links and beforeunload, not Browser Back/Forward or arbitrary programmatic redirects.",
+    "Activity writes still need client rowVersion comparison; large-data and original-database deployment/restore gates remain open.",
+    "Pixel and accessibility inspection is sampled, not exhaustive."
+  ]
+}

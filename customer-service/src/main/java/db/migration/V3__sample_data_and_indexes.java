@@ -1,0 +1,12 @@
+package db.migration;
+import java.sql.*;
+import org.flywaydb.core.api.migration.*;
+public class V3__sample_data_and_indexes extends BaseJavaMigration {
+ @Override public void migrate(Context context)throws Exception {
+  Connection c=context.getConnection();for(String table:new String[]{"customers","leads","accounts","activities"})add(c,table,"is_sample","BOOLEAN NOT NULL DEFAULT FALSE");
+  try(Statement s=c.createStatement()){s.execute("CREATE TABLE IF NOT EXISTS customer_sample_guard(id INTEGER PRIMARY KEY)");s.execute("INSERT INTO customer_sample_guard(id) SELECT 1 WHERE NOT EXISTS(SELECT id FROM customer_sample_guard WHERE id=1)");s.execute("CREATE TABLE IF NOT EXISTS customer_sample_manifest(company_id VARCHAR(36) PRIMARY KEY,state VARCHAR(20) NOT NULL,manifest_json TEXT NOT NULL,created_at DATETIME(6),updated_at DATETIME(6))");}
+  index(c,"customers","idx_contacts_scope","company_id,is_deleted,created_at");index(c,"customers","idx_contacts_account","company_id,account_id");index(c,"leads","idx_leads_scope","company_id,is_deleted,created_at");index(c,"leads","idx_leads_owner","company_id,assigned_to,status");index(c,"accounts","idx_accounts_scope","company_id,is_deleted,name");index(c,"activities","idx_activities_scope","company_id,is_deleted,type,created_at");index(c,"activities","idx_activity_reminders","is_deleted,reminder_sent_at,reminder_at");index(c,"notes","idx_notes_parent","company_id,related_module,related_id,is_deleted");index(c,"lead_history","idx_lead_history_parent","company_id,lead_id,changed_at");
+ }
+ private void add(Connection c,String table,String column,String type)throws SQLException {boolean exists=false;try(ResultSet fields=c.getMetaData().getColumns(c.getCatalog(),null,null,null)){while(fields.next())if(table.equalsIgnoreCase(fields.getString("TABLE_NAME"))&&column.equalsIgnoreCase(fields.getString("COLUMN_NAME"))){exists=true;break;}}if(!exists)try(Statement s=c.createStatement()){s.execute("ALTER TABLE "+table+" ADD COLUMN "+column+" "+type);}}
+ private void index(Connection c,String table,String name,String columns)throws SQLException {boolean exists=false;try(ResultSet indexes=c.getMetaData().getIndexInfo(c.getCatalog(),null,table,false,false)){while(indexes.next())if(name.equalsIgnoreCase(indexes.getString("INDEX_NAME"))){exists=true;break;}}if(!exists)try(Statement s=c.createStatement()){s.execute("CREATE INDEX "+name+" ON "+table+"("+columns+")");}}
+}

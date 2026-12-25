@@ -1,0 +1,23 @@
+{
+  "webformName": "Browser inquiry 1795527009",
+  "publicLeadFirstName": "Public",
+  "publicLeadLastName": "Browser 1795527009",
+  "segmentName": "Browser segment 1795527009",
+  "scheduleName": "Browser CSV 1795527009",
+  "reportId": 2,
+  "purpose": "Authorized isolated fixture UI acceptance",
+  "publicFormUrl": "http://127.0.0.1:5173/forms/<disabled-fixture-token>",
+  "webformDetailUrl": "http://127.0.0.1:5173/dashboard/webforms/9",
+  "segmentDetailUrl": "http://127.0.0.1:5173/dashboard/segments/10",
+  "publicFormDisabledAt": "2026-11-24T13:37:19.939080+00:00",
+  "publicFormState": "DISABLED_AFTER_ACCEPTANCE",
+  "_sanitization": {
+    "purpose": "Shared sanitized derivative; original REA output is private.",
+    "redacted": "All observed fixture public-form capability tokens; embedded screenshot data omitted.",
+    "fixtureCapabilityState": "DISABLED_AFTER_ACCEPTANCE",
+    "hashes": "Original evidence hashes apply only to the private unmodified capture; this derivative is not equality eligible.",
+    "createdAt": "2026-11-24T13:38:22.284824+00:00"
+  },
+  "scheduleRunId": "4cc0688e-3961-49e5-8258-91570d6933b4",
+  "scheduleState": "PAUSED_AFTER_ACCEPTANCE"
+}

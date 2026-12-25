@@ -1,0 +1,154 @@
+{
+  "runId": "e3067a5f04",
+  "timestamp": "2026-11-24T13:29:00.299482+00:00",
+  "database": "isolated MySQL 8.0 test schemas",
+  "status": "PASS",
+  "journey": "onboarding -> lead -> conversion -> follow-up -> won deal -> quote -> order -> invoice",
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/bootstrap",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/organization",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/auth/users/1/role",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/leads",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/leads/5",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/leads/5/convert",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/leads/5/convert",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tasks",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tasks/3",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/leads/5/notes",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/leads/5/timeline",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/deals/3",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/deals/3",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/products",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/quotes",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/quotes/10/convert",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/quotes/10/convert",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/sales-orders/11/convert",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/platform/records/sales-orders/11",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/records/products/9",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/platform/records/sales-orders/11",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/platform/records/quotes",
+      "status": 400
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/platform/records/invoices/12",
+      "status": 200
+    }
+  ],
+  "references": {
+    "leadId": 5,
+    "contactId": 4,
+    "accountId": 3,
+    "dealId": 3,
+    "productId": 9,
+    "quoteId": 10,
+    "orderId": 11,
+    "invoiceId": 12,
+    "taskId": 3
+  },
+  "limits": [
+    "No existing company databases or Zoho records were changed.",
+    "External delivery is not exercised by this core journey."
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "runId": "b61723125a",
+  "timestamp": "2026-11-24T13:29:09.530250+00:00",
+  "database": "isolated MySQL",
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/integrations/connections/SMTP",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/connections/SMTP/test",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/campaigns/3",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/3/members",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/3/send",
+      "status": 202
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/3/send",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns/3/runs/3",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns/3/runs/3",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/messages",
+      "status": 202
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/messages/3",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/messages/3",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/messages/3",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tickets",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tickets/3/responses",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tickets/3",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tickets/3",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/analytics/reports",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/analytics/reports/3/run",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/reports/3/export",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workflows/processes",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workflows/processes/3/publish",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workflows/processes/3/instances",
+      "status": 202
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workflows/instances/3/transition",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/leads/5",
+      "status": 200
+    }
+  ],
+  "references": {
+    "campaignId": 3,
+    "messageId": 3,
+    "caseId": 3,
+    "reportId": 3,
+    "processId": 3,
+    "instanceId": 3
+  },
+  "delivery": "SANDBOX_VALIDATED; no live external delivery"
+}

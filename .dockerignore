@@ -1,0 +1,13 @@
+.git
+.runtime
+.env*
+.idea
+.vscode
+**/node_modules
+frontend/dist
+**/target/**
+!*/target/*.jar
+*.log
+*.webm
+backups
+data

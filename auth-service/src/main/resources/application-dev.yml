@@ -1,0 +1,11 @@
+app:
+  jwt:
+    secret: ${CRM_JWT_SECRET:uniq-crm-development-only-signing-key-not-for-production-64-bytes-2026}
+  mail:
+    mode: ${CRM_MAIL_MODE:smtp}
+    dispatch-enabled: ${CRM_MAIL_DISPATCH_ENABLED:true}
+spring:
+  datasource:
+    url: ${AUTH_DB_URL:jdbc:mysql://localhost:3306/auth_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${CRM_DB_USER:crm}
+    password: ${CRM_DB_PASSWORD:crm-development-only}

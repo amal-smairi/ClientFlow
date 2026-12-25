@@ -1,0 +1,23 @@
+{
+  "purpose": "Disposable REA browser viewport preparation only; all application interactions and captures use REA.",
+  "driver": "REA bundled playwright-core 1.64.1",
+  "createdAt": "2026-11-24T13:43:57.321Z",
+  "prepared": [
+    {
+      "origin": "http://127.0.0.1:5173",
+      "port": 19222,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "origin": "http://127.0.0.1:5173",
+      "port": 19223,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ]
+}

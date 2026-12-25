@@ -1,0 +1,15 @@
+package com.crm.platform.service;
+import com.crm.common.api.*;import com.crm.common.security.*;
+import java.util.*;import java.sql.Timestamp;import java.time.*;
+import org.springframework.jdbc.core.JdbcTemplate;import org.springframework.stereotype.Service;import org.springframework.transaction.annotation.Transactional;
+@Service
+@edu.umd.cs.findbugs.annotations.SuppressFBWarnings(value="EI_EXPOSE_REP2",justification="Spring-managed configuration and audit collaborators are retained intentionally.")
+public class DeveloperSettings {
+ private final JdbcTemplate jdbc;private final DeveloperUsage usage;
+ public DeveloperSettings(JdbcTemplate jdbc,DeveloperUsage usage){this.jdbc=jdbc;this.usage=usage;}
+ public Map<String,Object> current(){List<Map<String,Object>> rows=jdbc.queryForList("SELECT enabled,mutations_enabled,row_version FROM developer_settings WHERE company_id=?",ActorContext.current().getCompanyId());Map<String,Object> result=new LinkedHashMap<>();result.put("enabled",rows.isEmpty()||flag(rows.get(0).get("enabled")));result.put("mutationsEnabled",!rows.isEmpty()&&flag(rows.get(0).get("mutations_enabled")));result.put("rowVersion",rows.isEmpty()?0L:rows.get(0).get("row_version"));return result;}
+ @Transactional public Map<String,Object> save(Map<String,Object> body){ActorContext.requireAdmin();jdbc.queryForObject("SELECT id FROM developer_guard WHERE id=1 FOR UPDATE",Integer.class);if(!(body.get("enabled") instanceof Boolean)||!(body.get("mutationsEnabled") instanceof Boolean))throw ApiException.invalid("Specify enabled and mutationsEnabled booleans.");Map<String,Object> old=current();if(body.get("rowVersion")!=null&&!body.get("rowVersion").toString().equals(old.get("rowVersion").toString()))throw new ApiException(409,"CONFLICT","Developer settings changed. Refresh before saving.");String company=ActorContext.current().getCompanyId();int changed=jdbc.update("UPDATE developer_settings SET enabled=?,mutations_enabled=?,row_version=row_version+1,updated_at=? WHERE company_id=?",body.get("enabled"),body.get("mutationsEnabled"),Timestamp.valueOf(LocalDateTime.now(ZoneOffset.UTC)),company);if(changed==0)jdbc.update("INSERT INTO developer_settings(company_id,enabled,mutations_enabled,row_version,updated_at) VALUES(?,?,?,1,?)",company,body.get("enabled"),body.get("mutationsEnabled"),Timestamp.valueOf(LocalDateTime.now(ZoneOffset.UTC)));usage.audit("SETTINGS_UPDATED",null);return current();}
+ public void requireEnabled(){if(!Boolean.TRUE.equals(current().get("enabled")))throw new ApiException(403,"MCP_DISABLED","MCP access is disabled for this company.");}
+ public void requireMutations(){Map<String,Object> state=current();if(!Boolean.TRUE.equals(state.get("enabled"))||!Boolean.TRUE.equals(state.get("mutationsEnabled")))throw new ApiException(403,"MCP_MUTATIONS_DISABLED","An administrator must explicitly enable mutation tools.");}
+ private boolean flag(Object value){return Boolean.TRUE.equals(value)||value instanceof Number&&((Number)value).intValue()!=0;}
+}

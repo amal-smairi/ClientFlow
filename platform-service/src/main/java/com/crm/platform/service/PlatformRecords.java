@@ -1,0 +1,37 @@
+package com.crm.platform.service;
+import com.crm.common.api.*;import com.crm.common.records.*;import com.crm.common.records.store.*;import com.crm.common.events.DomainEvents;import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.stereotype.Service;import org.springframework.transaction.annotation.Transactional;import org.springframework.beans.factory.ObjectProvider;import javax.persistence.*;import java.util.*;
+@Service @Transactional
+@edu.umd.cs.findbugs.annotations.SuppressFBWarnings(value="EI_EXPOSE_REP2",justification="Spring-managed collaborators are intentionally retained for dependency injection.")
+public class PlatformRecords {
+ @PersistenceContext private EntityManager em;private final ObjectMapper mapper;private final DomainEvents events;private final ModuleResolver modules;private final ReferenceClient references;private final ObjectProvider<WebformDefinitionValidator> webforms;private final ObjectProvider<SegmentDefinitionValidator> segments;
+ public PlatformRecords(ObjectMapper mapper,DomainEvents events,ModuleResolver modules,ReferenceClient references,ObjectProvider<WebformDefinitionValidator> webforms,ObjectProvider<SegmentDefinitionValidator> segments){this.references=references;this.mapper=mapper;this.events=events;this.modules=modules;this.webforms=webforms;this.segments=segments;}
+ public RecordStore store(){return new RecordStore(em,mapper,modules);}
+ private void module(String key){ModuleDefinition d=modules.get(key);if(ModuleCatalog.isInventory(key)||!d.getApiPath().startsWith("/api/v1/platform/records/"))throw ApiException.notFound();}
+ @Transactional(readOnly=true) public PageResponse<Map<String,Object>> list(String key,int page,int size,String search,String sort,String filter){module(key);PageResponse<Map<String,Object>> result=store().list(key,page,size,search,sort,filter);List<Map<String,Object>> rows=new ArrayList<>();for(Map<String,Object> row:result.getContent())rows.add(project(key,row));return new PageResponse<>(rows,result.getTotalElements(),result.getNumber(),result.getSize());}
+ @Transactional(readOnly=true) public Map<String,Object> get(String key,long id){module(key);return project(key,store().get(key,id));}
+ public Map<String,Object> create(String key,Map<String,Object> data){module(key);Map<String,Object> result=store().create(key,prepare(key,data,null));events.publish(key,((Number)result.get("id")).longValue(),"CREATED",result);return project(key,result);}
+ public Map<String,Object> update(String key,long id,Map<String,Object> data){module(key);Map<String,Object> result=store().update(key,id,data,(values,previous)->prepare(key,values,previous));events.publish(key,id,"UPDATED",result);return project(key,result);}
+ public void delete(String key,long id){module(key);store().delete(key,id);events.publish(key,id,"DELETED",Collections.emptyMap());}
+ private Map<String,Object> prepare(String module,Map<String,Object> input,Map<String,Object> previous){
+ Map<String,Object> data=new LinkedHashMap<>(input);
+ if(module.equals("webforms"))data=webforms.getObject().validate(data);else if(module.equals("segments"))data=segments.getObject().validate(data);
+ for(Map<String,Object> field:modules.get(module).getFields())if(data.get(field.get("key"))!=null&&!data.get(field.get("key")).toString().isEmpty()){
+ String type=field.get("type").toString();Object value=data.get(field.get("key"));if(previous!=null&&Objects.equals(String.valueOf(previous.get(field.get("key"))),String.valueOf(value)))continue;if(type.equals("user"))references.user(value);else if(type.equals("account"))references.record("accounts",value);else if(type.equals("contact"))references.record("contacts",value);
+ }
+ if(module.equals("services")){Integer minutes=(Integer)JpaRecords.convert(Integer.class,data.get("durationMinutes"));if(minutes==null||minutes<1||minutes>1440)throw ApiException.invalid("Service duration must be between 1 and 1440 whole minutes.");if(data.get("currency")==null){com.crm.platform.entity.Organization org=em.find(com.crm.platform.entity.Organization.class,com.crm.common.security.ActorContext.current().getCompanyId());data.put("currency",org==null?"INR":org.currency);}try{java.util.Currency.getInstance(data.get("currency").toString());}catch(IllegalArgumentException e){throw ApiException.invalid("Choose a valid service currency.");}}
+ if(module.equals("appointments")){
+ if(previous!=null&&Arrays.asList("COMPLETED","CANCELLED").contains(previous.get("status")))throw ApiException.invalid("Completed or cancelled appointments cannot be edited. Create a new appointment.");
+ long serviceId=ReferenceClient.id(data.get("serviceId"));Map<String,Object> service=store().get("services",serviceId);if(!Boolean.TRUE.equals(service.get("active")))throw ApiException.invalid("Choose an active service.");
+ java.time.LocalDateTime start=(java.time.LocalDateTime)JpaRecords.convert(java.time.LocalDateTime.class,data.get("startTime"));if(start==null)throw ApiException.invalid("Appointment start is required.");if(data.get("endTime")==null||data.get("endTime").toString().isEmpty())data.put("endTime",start.plusMinutes(new java.math.BigDecimal(service.get("durationMinutes").toString()).longValueExact()).toString());
+ java.time.LocalDateTime end=(java.time.LocalDateTime)JpaRecords.convert(java.time.LocalDateTime.class,data.get("endTime"));if(end==null||!end.isAfter(start)||java.time.Duration.between(start,end).getSeconds()<60||java.time.Duration.between(start,end).getSeconds()>86400)throw ApiException.invalid("Appointments must last between one minute and 24 hours.");
+ String status=String.valueOf(data.get("status"));if(Arrays.asList("BOOKED","CONFIRMED").contains(status)){
+ if((previous==null||!start.toString().equals(String.valueOf(previous.get("startTime"))))&&start.isBefore(java.time.LocalDateTime.now(java.time.ZoneOffset.UTC)))throw ApiException.invalid("Choose a future appointment time.");
+ long host=ReferenceClient.id(data.get("assignedTo"));String company=com.crm.common.security.ActorContext.current().getCompanyId();List<?> guard=em.createNativeQuery("SELECT host_id FROM appointment_guards WHERE company_id=:company AND host_id=:host FOR UPDATE").setParameter("company",company).setParameter("host",host).getResultList();if(guard.isEmpty())em.createNativeQuery("INSERT INTO appointment_guards(company_id,host_id) VALUES(:company,:host)").setParameter("company",company).setParameter("host",host).executeUpdate();
+ List<StoredRecord> clashes=em.createQuery("select distinct r from StoredRecord r join r.fields s join r.fields e join r.fields state where r.companyId=:company and r.module='appointments' and r.deleted=false and r.assignedTo=:host and s.key='startTime' and e.key='endTime' and state.key='status' and state.text in ('BOOKED','CONFIRMED') and s.date<:end and e.date>:start",StoredRecord.class).setParameter("company",company).setParameter("host",host).setParameter("start",start).setParameter("end",end).setMaxResults(2).getResultList();for(StoredRecord clash:clashes)if(previous==null||!clash.getId().toString().equals(previous.get("id").toString()))throw new ApiException(409,"APPOINTMENT_CONFLICT","This host already has an appointment at that time.");
+ }
+ }
+ return data;
+ }
+ private Map<String,Object> project(String module,Map<String,Object> row){if(module.equals("webforms"))return webforms.getObject().project(row);if(module.equals("segments"))return segments.getObject().project(row);return row;}
+}

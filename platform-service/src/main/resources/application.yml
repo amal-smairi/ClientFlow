@@ -1,0 +1,26 @@
+server:
+  port: 8090
+spring:
+  application:
+    name: platform-service
+  datasource:
+    url: ${PLATFORM_SERVICE_DB_URL:jdbc:mysql://localhost:3306/crm_platform?createDatabaseIfNotExist=true}
+    username: ${CRM_DB_USER:}
+    password: ${CRM_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration,classpath:db/common
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+crm:
+  documents:
+    root: ${CRM_DOCUMENT_ROOT:./data/documents}

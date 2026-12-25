@@ -1,0 +1,1361 @@
+{
+  "checkedAt": "2026-11-24T15:00:08.332Z",
+  "checks": [
+    {
+      "name": "Sign in through the CRM form",
+      "passed": true
+    },
+    {
+      "name": "Home shows real personal activity records",
+      "passed": true
+    },
+    {
+      "name": "Save and reload an ordered personal Home",
+      "passed": true
+    },
+    {
+      "name": "Expand and refresh a personal Home component",
+      "passed": true
+    },
+    {
+      "name": "Hide and restore the desktop menu with persistence",
+      "passed": true
+    },
+    {
+      "name": "Complete an actual task from Workqueue",
+      "passed": true
+    },
+    {
+      "name": "Create and customize a private Workqueue",
+      "passed": true
+    },
+    {
+      "name": "Save and New persists one record and resets the next form",
+      "passed": true
+    },
+    {
+      "name": "Shared typed filters and saved views survive refresh",
+      "passed": true
+    },
+    {
+      "name": "Unsaved changes can be kept or explicitly discarded",
+      "passed": true
+    },
+    {
+      "name": "Every visible sidebar destination opens with its controls inventoried",
+      "passed": true
+    },
+    {
+      "name": "Mobile and tablet navigation remains usable",
+      "passed": true
+    }
+  ],
+  "pages": [
+    {
+      "label": "Home",
+      "path": "/dashboard",
+      "finalPath": "/dashboard",
+      "headings": [
+        "Good evening, Acceptance.",
+        "Get your team ready.",
+        "My open tasks",
+        "No open tasks assigned to you",
+        "Company overview",
+        "My upcoming meetings",
+        "My upcoming deals",
+        "No upcoming deals assigned to you"
+      ],
+      "buttons": [
+        "Refresh Home",
+        "Add or organize components",
+        "Continue setup",
+        "Hide setup guidance",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Workqueue",
+      "path": "/dashboard/workqueue",
+      "finalPath": "/dashboard/workqueue",
+      "headings": [
+        "Workqueue",
+        "My open activities",
+        "My jobs",
+        "My Workqueue",
+        "Tasks",
+        "Nothing waiting here"
+      ],
+      "buttons": [
+        "Refresh",
+        "Customize queues",
+        "Add queue",
+        "Tasks0",
+        "Meetings1",
+        "Calls1",
+        "Blueprint0",
+        "Leads",
+        "Browser audit 1795532349766 queue updated",
+        "Contacts",
+        "Deals",
+        "Campaigns",
+        "Suggested queues",
+        "Filter",
+        "View settings",
+        "Search",
+        "Previous",
+        "Next"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Reports",
+      "path": "/dashboard/reports",
+      "finalPath": "/dashboard/reports",
+      "headings": [
+        "Reports"
+      ],
+      "buttons": [
+        "Refresh",
+        "Create report",
+        "Acceptance revenue b61723125a",
+        "Run",
+        "",
+        "",
+        "Acceptance revenue 5519b3308b",
+        "Run",
+        "",
+        "",
+        "Acceptance revenue 053dbaae29",
+        "Run",
+        "",
+        "",
+        "Previous",
+        "Next"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Analytics",
+      "path": "/dashboard/analytics",
+      "finalPath": "/dashboard/analytics",
+      "headings": [
+        "Analytics",
+        "Won sales over time",
+        "Deals by stage",
+        "Explore the question behind the number."
+      ],
+      "buttons": [
+        "Refresh"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Intelligence",
+      "path": "/dashboard/intelligence",
+      "finalPath": "/dashboard/intelligence",
+      "headings": [
+        "Intelligence"
+      ],
+      "buttons": [
+        "Refresh capabilities"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Agents\nPlanned",
+      "path": "/dashboard/agents",
+      "finalPath": "/dashboard/capabilities/agents",
+      "headings": [
+        "Agents",
+        "This capability is still ahead.",
+        "Webforms",
+        "Cadences",
+        "Blueprints",
+        "Approvals",
+        "Journeys",
+        "Custom Modules"
+      ],
+      "buttons": [],
+      "alerts": [],
+      "planned": true
+    },
+    {
+      "label": "Vibe\nPlanned",
+      "path": "/dashboard/vibe",
+      "finalPath": "/dashboard/capabilities/vibe",
+      "headings": [
+        "Vibe",
+        "This capability is still ahead.",
+        "Webforms",
+        "Cadences",
+        "Blueprints",
+        "Approvals",
+        "Journeys",
+        "Custom Modules"
+      ],
+      "buttons": [],
+      "alerts": [],
+      "planned": true
+    },
+    {
+      "label": "MCP",
+      "path": "/dashboard/mcp",
+      "finalPath": "/dashboard/developer",
+      "headings": [
+        "Developer Hub",
+        "CRM tools over MCP",
+        "Available tool descriptors",
+        "Check a mutation operation"
+      ],
+      "buttons": [
+        "Refresh",
+        "Save connection settings",
+        "Check status"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Email",
+      "path": "/dashboard/emails",
+      "finalPath": "/dashboard/emails",
+      "headings": [
+        "Email"
+      ],
+      "buttons": [
+        "Refresh",
+        "Compose email",
+        "Sandbox message",
+        "View",
+        "Sandbox message",
+        "View",
+        "Sandbox message",
+        "View",
+        "Previous",
+        "Next"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Email Templates",
+      "path": "/dashboard/templates",
+      "finalPath": "/dashboard/templates",
+      "headings": [
+        "Email Templates",
+        "No email templates found"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Leads",
+      "path": "/dashboard/leads",
+      "finalPath": "/dashboard/leads",
+      "headings": [
+        "Leads"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "First name",
+        "Last name",
+        "Company",
+        "Title",
+        "Email",
+        "Phone",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Contacts",
+      "path": "/dashboard/contacts",
+      "finalPath": "/dashboard/contacts",
+      "headings": [
+        "Contacts"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "First name",
+        "Last name",
+        "Email",
+        "Phone",
+        "Account",
+        "Title",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Accounts",
+      "path": "/dashboard/accounts",
+      "finalPath": "/dashboard/accounts",
+      "headings": [
+        "Accounts"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Account name",
+        "Website",
+        "Phone",
+        "Industry",
+        "Annual revenue",
+        "Employees",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Deals",
+      "path": "/dashboard/deals",
+      "finalPath": "/dashboard/deals",
+      "headings": [
+        "Deals"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Deal name",
+        "Amount",
+        "Currency",
+        "Stage",
+        "Account",
+        "Contact",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Forecasts",
+      "path": "/dashboard/forecasts",
+      "finalPath": "/dashboard/forecasts",
+      "headings": [
+        "Forecasts"
+      ],
+      "buttons": [
+        "Refresh",
+        "Export displayed deals"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Documents",
+      "path": "/dashboard/documents",
+      "finalPath": "/dashboard/documents",
+      "headings": [
+        "Documents",
+        "No documents found"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Campaigns",
+      "path": "/dashboard/campaigns",
+      "finalPath": "/dashboard/campaigns",
+      "headings": [
+        "Campaigns"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Campaign name",
+        "Type",
+        "Status",
+        "Start",
+        "End",
+        "Budget",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Tasks",
+      "path": "/dashboard/tasks",
+      "finalPath": "/dashboard/tasks",
+      "headings": [
+        "Tasks"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Subject",
+        "Status",
+        "Priority",
+        "Owner",
+        "Contact",
+        "Lead ID",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Meetings",
+      "path": "/dashboard/meetings",
+      "finalPath": "/dashboard/meetings",
+      "headings": [
+        "Meetings"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Subject",
+        "Status",
+        "Priority",
+        "Owner",
+        "Contact",
+        "Lead ID",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Calls",
+      "path": "/dashboard/calls",
+      "finalPath": "/dashboard/calls",
+      "headings": [
+        "Calls"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Subject",
+        "Status",
+        "Priority",
+        "Owner",
+        "Contact",
+        "Lead ID",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Calendar",
+      "path": "/dashboard/calendar",
+      "finalPath": "/dashboard/calendar",
+      "headings": [
+        "Calendar",
+        "November 2026"
+      ],
+      "buttons": [
+        "Refresh",
+        "",
+        "",
+        "Today",
+        "Month",
+        "Agenda"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Products",
+      "path": "/dashboard/products",
+      "finalPath": "/dashboard/products",
+      "headings": [
+        "Products"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Product name",
+        "Product code",
+        "Category",
+        "Vendor ID",
+        "Unit price",
+        "Stock",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Price Books",
+      "path": "/dashboard/price-books",
+      "finalPath": "/dashboard/price-books",
+      "headings": [
+        "Price Books",
+        "No price books found"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Quotes",
+      "path": "/dashboard/quotes",
+      "finalPath": "/dashboard/quotes",
+      "headings": [
+        "Quotes"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "",
+        "Subject",
+        "Status",
+        "Account",
+        "Contact",
+        "Vendor ID",
+        "Price book ID",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Sales Orders",
+      "path": "/dashboard/sales-orders",
+      "finalPath": "/dashboard/sales-orders",
+      "headings": [
+        "Sales Orders"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "",
+        "Subject",
+        "Status",
+        "Account",
+        "Contact",
+        "Vendor ID",
+        "Price book ID",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Purchase Orders",
+      "path": "/dashboard/purchase-orders",
+      "finalPath": "/dashboard/purchase-orders",
+      "headings": [
+        "Purchase Orders",
+        "No purchase orders found"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Invoices",
+      "path": "/dashboard/invoices",
+      "finalPath": "/dashboard/invoices",
+      "headings": [
+        "Invoices"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "",
+        "Subject",
+        "Status",
+        "Account",
+        "Contact",
+        "Vendor ID",
+        "Price book ID",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Vendors",
+      "path": "/dashboard/vendors",
+      "finalPath": "/dashboard/vendors",
+      "headings": [
+        "Vendors",
+        "No vendors found"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Cases",
+      "path": "/dashboard/cases",
+      "finalPath": "/dashboard/cases",
+      "headings": [
+        "Cases"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Subject",
+        "Status",
+        "Priority",
+        "Contact",
+        "Case owner",
+        "Category",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Solutions",
+      "path": "/dashboard/solutions",
+      "finalPath": "/dashboard/solutions",
+      "headings": [
+        "Solutions",
+        "No solutions found"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Services",
+      "path": "/dashboard/services",
+      "finalPath": "/dashboard/services",
+      "headings": [
+        "Services"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Service name",
+        "Duration (minutes)",
+        "Price",
+        "Currency",
+        "Active",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Appointments",
+      "path": "/dashboard/appointments",
+      "finalPath": "/dashboard/appointments",
+      "headings": [
+        "Appointments"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Subject",
+        "Service ID",
+        "Contact",
+        "Host",
+        "Start",
+        "End",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Price Rules",
+      "path": "/dashboard/pricing-rules",
+      "finalPath": "/dashboard/pricing-rules",
+      "headings": [
+        "Price Rules",
+        "No price rules found"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Product Configurator",
+      "path": "/dashboard/product-configurations",
+      "finalPath": "/dashboard/product-configurations",
+      "headings": [
+        "Product Configurator",
+        "No product configurator found"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Guided Selling",
+      "path": "/dashboard/guided-selling",
+      "finalPath": "/dashboard/guided-selling",
+      "headings": [
+        "Guided Selling",
+        "No guided selling found"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Inquiries",
+      "path": "/dashboard/inquiries",
+      "finalPath": "/dashboard/inquiries",
+      "headings": [
+        "Inquiries",
+        "No inquiries found"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Segments",
+      "path": "/dashboard/segments",
+      "finalPath": "/dashboard/segments",
+      "headings": [
+        "Segments"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Segment name",
+        "Module",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Webforms",
+      "path": "/dashboard/webforms",
+      "finalPath": "/dashboard/webforms",
+      "headings": [
+        "Webforms"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Form name",
+        "Module",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Cadences",
+      "path": "/dashboard/cadences",
+      "finalPath": "/dashboard/cadences",
+      "headings": [
+        "CADENCE processes",
+        "No published process is available"
+      ],
+      "buttons": [
+        "Refresh",
+        "Create process",
+        "Process catalog",
+        "Instances & approvals",
+        "Previous",
+        "Next"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Blueprints",
+      "path": "/dashboard/blueprints",
+      "finalPath": "/dashboard/blueprints",
+      "headings": [
+        "BLUEPRINT processes"
+      ],
+      "buttons": [
+        "Refresh",
+        "Create process",
+        "Process catalog",
+        "Instances & approvals",
+        "Start for a record",
+        "Edit draft",
+        "Versions",
+        "Publish",
+        "Pause",
+        "Delete",
+        "Start for a record",
+        "Edit draft",
+        "Versions",
+        "Publish",
+        "Pause",
+        "Delete",
+        "Start for a record",
+        "Edit draft",
+        "Versions",
+        "Publish",
+        "Pause",
+        "Delete",
+        "Previous",
+        "Next"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Approvals",
+      "path": "/dashboard/approvals",
+      "finalPath": "/dashboard/approvals",
+      "headings": [
+        "APPROVAL processes",
+        "No published process is available"
+      ],
+      "buttons": [
+        "Refresh",
+        "Create process",
+        "Process catalog",
+        "Instances & approvals",
+        "Previous",
+        "Next"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Journeys",
+      "path": "/dashboard/journeys",
+      "finalPath": "/dashboard/journeys",
+      "headings": [
+        "Journeys",
+        "No journeys found"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Custom Modules",
+      "path": "/dashboard/custom-modules",
+      "finalPath": "/dashboard/custom-modules",
+      "headings": [
+        "Modules & customization"
+      ],
+      "buttons": [
+        "Refresh",
+        "Create module definition",
+        "Edit draft",
+        "Versions",
+        "Publish",
+        "Archive",
+        "Edit draft",
+        "Versions",
+        "Publish",
+        "Archive",
+        "Previous",
+        "Next"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Fixture Assets 5f7d551596",
+      "path": "/dashboard/x-fixtures-5f7d551596",
+      "finalPath": "/dashboard/x-fixtures-5f7d551596",
+      "headings": [
+        "Fixture Assets 5f7d551596"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Asset name",
+        "Amount",
+        "Status",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Fixture Assets 73dd3a93ea",
+      "path": "/dashboard/x-fixtures-73dd3a93ea",
+      "finalPath": "/dashboard/x-fixtures-73dd3a93ea",
+      "headings": [
+        "Fixture Assets 73dd3a93ea"
+      ],
+      "buttons": [
+        "",
+        "Filters",
+        "Sort",
+        "Save view",
+        "Export page",
+        "Import",
+        "",
+        "Asset name",
+        "Amount",
+        "Status",
+        "",
+        ""
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Automation",
+      "path": "/dashboard/workflows",
+      "finalPath": "/dashboard/workflows",
+      "headings": [
+        "Let the routine take care of itself.",
+        "Your first workflow starts here"
+      ],
+      "buttons": [
+        "Refresh",
+        "Create workflow",
+        "Create workflow"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Processes & approvals",
+      "path": "/dashboard/processes",
+      "finalPath": "/dashboard/processes",
+      "headings": [
+        "Processes"
+      ],
+      "buttons": [
+        "Refresh",
+        "Create process",
+        "Process catalog",
+        "Instances & approvals",
+        "Start for a record",
+        "Edit draft",
+        "Versions",
+        "Publish",
+        "Pause",
+        "Delete",
+        "Start for a record",
+        "Edit draft",
+        "Versions",
+        "Publish",
+        "Pause",
+        "Delete",
+        "Start for a record",
+        "Edit draft",
+        "Versions",
+        "Publish",
+        "Pause",
+        "Delete",
+        "Previous",
+        "Next"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Integrations",
+      "path": "/dashboard/integrations",
+      "finalPath": "/dashboard/integrations",
+      "headings": [
+        "Connections that work together.",
+        "SMTP",
+        "WEBHOOK",
+        "GOOGLE CALENDAR",
+        "MICROSOFT CALENDAR",
+        "WHATSAPP",
+        "TELEPHONY",
+        "LLM",
+        "Delivery history"
+      ],
+      "buttons": [
+        "Refresh",
+        "Test",
+        "Configure",
+        "Test",
+        "Configure",
+        "Test",
+        "Configure"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Notifications",
+      "path": "/dashboard/notifications",
+      "finalPath": "/dashboard/notifications",
+      "headings": [
+        "Notifications",
+        "Case assigned",
+        "Case assigned",
+        "Case assigned"
+      ],
+      "buttons": [
+        "Refresh",
+        "Mark all read"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Imports",
+      "path": "/dashboard/imports",
+      "finalPath": "/dashboard/imports",
+      "headings": [
+        "Imports"
+      ],
+      "buttons": [
+        "Refresh",
+        "Previous",
+        "Next"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Developer Hub",
+      "path": "/dashboard/developer",
+      "finalPath": "/dashboard/developer",
+      "headings": [
+        "Developer Hub",
+        "CRM tools over MCP",
+        "Available tool descriptors",
+        "Check a mutation operation"
+      ],
+      "buttons": [
+        "Refresh",
+        "Save connection settings",
+        "Check status"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Users & roles",
+      "path": "/dashboard/team",
+      "finalPath": "/dashboard/team",
+      "headings": [
+        "The people behind the relationships."
+      ],
+      "buttons": [
+        "Refresh",
+        "Invite user",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access",
+        "Manage access"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Recycle bin",
+      "path": "/dashboard/recycle-bin",
+      "finalPath": "/dashboard/recycle-bin",
+      "headings": [
+        "Recycle bin"
+      ],
+      "buttons": [
+        "Refresh",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore",
+        "Restore"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Setup",
+      "path": "/dashboard/settings",
+      "finalPath": "/dashboard/settings",
+      "headings": [
+        "A workspace that fits.",
+        "Personal information",
+        "Workspace setup"
+      ],
+      "buttons": [
+        "Save changes"
+      ],
+      "alerts": [],
+      "planned": false
+    },
+    {
+      "label": "Help",
+      "path": "/dashboard/help",
+      "finalPath": "/dashboard/help",
+      "headings": [
+        "How can we help?",
+        "Set up your workspace",
+        "Convert a qualified lead",
+        "Import and export a CSV",
+        "Manage a sales pipeline",
+        "Test an integration safely",
+        "Understand roles and permissions",
+        "Build a report from CRM records",
+        "Create a quote and invoice"
+      ],
+      "buttons": [],
+      "alerts": [],
+      "planned": false
+    }
+  ],
+  "pageErrors": [],
+  "temporaryRecordsRemoved": 5,
+  "temporaryViewsRemoved": 2,
+  "originalPreferencesRestored": true,
+  "result": "passed"
+}

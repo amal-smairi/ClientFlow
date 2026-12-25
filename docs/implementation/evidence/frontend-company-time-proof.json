@@ -1,0 +1,7 @@
+{
+  "purpose": "Independent gateway read of the browser-created fixture timestamp; credentials and bearer token are never persisted.",
+  "recordId": 4,
+  "backendCreatedAt": "2026-11-24T12:50:34.141755",
+  "companyTimeZone": "Asia/Kolkata",
+  "expectedLocalDateTime": "2026-11-24T18:20:34.141755+05:30"
+}

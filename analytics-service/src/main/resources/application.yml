@@ -1,0 +1,33 @@
+server:
+  port: 8086
+spring:
+  application:
+    name: analytics-service
+  datasource:
+    url: ${CRM_ANALYTICS_DB_URL:jdbc:mysql://localhost:3306/analytics_db?useSSL=false&serverTimezone=UTC}
+    username: ${CRM_DB_USERNAME:root}
+    password: ${CRM_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration,classpath:db/common
+app:
+  jwt:
+    secret: ${CRM_JWT_SECRET:}
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+crm:
+  gateway-url: ${CRM_GATEWAY_URL:http://localhost:8080}

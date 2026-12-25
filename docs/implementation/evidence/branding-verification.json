@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-11-24T13:57:40.582Z",
+  "checks": [
+    {
+      "route": "/",
+      "title": "CRM",
+      "previousBrandAbsent": true,
+      "brandIconAbsent": true
+    },
+    {
+      "route": "/login",
+      "title": "CRM",
+      "previousBrandAbsent": true,
+      "brandIconAbsent": true
+    },
+    {
+      "route": "/demo",
+      "title": "CRM",
+      "previousBrandAbsent": true,
+      "brandIconAbsent": true
+    },
+    {
+      "route": "/privacy",
+      "title": "CRM",
+      "previousBrandAbsent": true,
+      "brandIconAbsent": true
+    },
+    {
+      "route": "/terms",
+      "title": "CRM",
+      "previousBrandAbsent": true,
+      "brandIconAbsent": true
+    },
+    {
+      "route": "/cookies",
+      "title": "CRM",
+      "previousBrandAbsent": true,
+      "brandIconAbsent": true
+    },
+    {
+      "route": "/docs",
+      "title": "CRM",
+      "previousBrandAbsent": true,
+      "brandIconAbsent": true
+    },
+    {
+      "route": "/careers",
+      "title": "CRM",
+      "previousBrandAbsent": true,
+      "brandIconAbsent": true
+    },
+    {
+      "route": "/dashboard",
+      "title": "CRM",
+      "previousBrandAbsent": true,
+      "brandIconAbsent": true,
+      "companyAvatarAbsent": true
+    },
+    {
+      "route": "/dashboard/onboarding",
+      "previousBrandAbsent": true
+    },
+    {
+      "route": "/dashboard",
+      "viewport": "390x844",
+      "brand": "CRM",
+      "brandIconAbsent": true
+    }
+  ],
+  "pageErrors": 0
+}

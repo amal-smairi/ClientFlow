@@ -1,0 +1,28 @@
+server:
+  port: ${CUSTOMER_PORT:8082}
+spring:
+  application:
+    name: customer-service
+  datasource:
+    url: ${CUSTOMER_DB_URL:jdbc:mysql://localhost:3306/customer_db?useSSL=true&serverTimezone=UTC}
+    username: ${CRM_DB_USER:crm}
+    password: ${CRM_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+  flyway:
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration,classpath:db/common
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+app:
+  jwt:
+    secret: ${CRM_JWT_SECRET}

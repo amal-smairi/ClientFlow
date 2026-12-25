@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:sales-tests;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;NON_KEYWORDS=VALUE,POSITION
+    username: sa
+    password: ''
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.dialect: org.hibernate.dialect.H2Dialect
+  cloud:
+    discovery:
+      enabled: false
+app:
+  jwt:
+    secret: core-test-only-signing-key-at-least-sixty-four-bytes-long-for-tests-2026
+eureka:
+  client:
+    enabled: false
+crm:
+  outbox:
+    enabled: false
+  reminders:
+    enabled: false
