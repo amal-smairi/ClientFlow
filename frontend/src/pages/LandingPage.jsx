@@ -210,7 +210,7 @@ export default function LandingPage() {
               </Button>
             </div>
             <div
-              className="rounded-[24px] p-8 sm:p-12"
+              className="rounded-2xl p-8 sm:p-12"
               style={{ background: 'var(--crm-accent)', color: 'var(--crm-accent-text)' }}
             >
               <p className="font-serif text-3xl leading-relaxed mb-7">

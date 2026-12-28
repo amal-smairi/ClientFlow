@@ -112,7 +112,10 @@ function SidebarContent({ onNavigate, onCollapse, closed, setClosed }) {
           onClick={onNavigate}
           className="font-medium tracking-tight text-inherit"
         >
-          CRM
+          <span className="crm-brand-mark" aria-hidden="true">
+            <Sparkles size={20} strokeWidth={2.6} />
+          </span>
+          <span>CRM</span>
         </NavLink>
         <span className="crm-badge ml-auto text-[10px]">Workspace</span>
         {onCollapse && (

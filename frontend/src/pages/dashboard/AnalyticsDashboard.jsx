@@ -24,7 +24,7 @@ import {
   PageHeader,
 } from '../../components/ui/Primitives';
 import { formatValue, titleCase } from '../../lib/crm';
-const colors = ['#d3a38c', '#7c8880', '#b6afa4', '#81758a', '#b09b74', '#626671'];
+const colors = ['#064e3b', '#047857', '#10b981', '#6ee7b7', '#a7f3d0'];
 export default function AnalyticsDashboard() {
   const { organization } = useWorkspace();
   const [metrics, setMetrics] = useState(null);
@@ -153,7 +153,7 @@ export default function AnalyticsDashboard() {
                         <Bar
                           dataKey="sales"
                           name="Won value"
-                          fill="#d3a38c"
+                          fill="#059669"
                           radius={[6, 6, 0, 0]}
                         />
                       </BarChart>

@@ -1,20 +1,24 @@
 :root {
   /* Colors */
-  --color-ink-black: #0d0d0d;
+  --color-ink-black: #10281f;
   --color-paper-white: #ffffff;
-  --color-mist-gray: #f1f5f9;
-  --color-fog-white: #f1f5f9;
-  --color-slate-gray: #007a44;
-  --color-ash-gray: #979799;
-  --color-smoke-gray: #a3a6af;
-  --color-blush-peach: #cefce1;
-  --color-sienna-brown: #0d0d0d;
-  --color-action-green: #00c76f;
-  --color-active-green: #cefce1;
+  --color-mist-gray: #f6faf8;
+  --color-fog-white: #e8f3ee;
+  --color-slate-gray: #047857;
+  --color-ash-gray: #5a7067;
+  --color-smoke-gray: #5a7067;
+  --color-blush-peach: #d5f2e4;
+  --color-sienna-brown: #10281f;
+  --color-action-green: #059669;
+  --color-active-green: #d5f2e4;
+  --color-border-green: #d8e8e0;
+  --color-sidebar-green: #064e3b;
+  --color-sidebar-foreground: #ecfdf5;
+  --color-sidebar-muted: #a9b4c8;
 
   /* Typography — Font Families */
-  --font-signifier: 'Signifier', Georgia, ui-serif, serif;
-  --font-sohne: 'Sohne', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-signifier: Inter, system-ui, sans-serif;
+  --font-sohne: Inter, system-ui, sans-serif;
 
   /* Typography — Scale */
   --text-caption: 15px;
@@ -77,12 +81,12 @@
   --radius-3xl: 24px;
 
   /* Named Radii */
-  --radius-cards: 24px;
-  --radius-images: 12px;
-  --radius-inputs: 16px;
-  --radius-buttons: 9999px;
-  --radius-smallcards: 16px;
-  --radius-elevatedcards: 20px;
+  --radius-cards: 8px;
+  --radius-images: 8px;
+  --radius-inputs: 8px;
+  --radius-buttons: 8px;
+  --radius-smallcards: 8px;
+  --radius-elevatedcards: 8px;
 
   /* Shadows */
   --shadow-subtle: oklab(0 0 0 / 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.08) 0px 4px 24px 0px;
@@ -90,9 +94,9 @@
   --shadow-subtle-3: rgba(4, 23, 43, 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.1) 0px 8px 10px -6px;
 
   /* Surfaces */
-  --surface-canvas: #f1f5f9;
+  --surface-canvas: #f6faf8;
   --surface-card-mist: #ffffff;
-  --surface-section-fog: #f1f5f9;
-  --surface-accent-blush: #cefce1;
+  --surface-section-fog: #e8f3ee;
+  --surface-accent-blush: #d5f2e4;
   --surface-elevated-white: #ffffff;
 }

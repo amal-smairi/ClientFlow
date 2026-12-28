@@ -38,7 +38,7 @@ export default function LeadFunnelChart({ data }) {
                     <Tooltip content={<CustomTooltip />} cursor={{ fill: 'transparent' }} />
                     <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={30}>
                         {data.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill="#3b82f6" fillOpacity={0.8 - (index * 0.15)} />
+                            <Cell key={`cell-${index}`} fill="#059669" />
                         ))}
                     </Bar>
                 </BarChart>

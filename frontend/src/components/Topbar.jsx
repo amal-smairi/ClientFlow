@@ -35,7 +35,14 @@ import {
 } from '../services/api';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { useTheme } from '../context/ThemeContext';
-import { canWriteModule, modulePath, normalizePage, recordName, titleCase } from '../lib/crm';
+import {
+  canManage,
+  canWriteModule,
+  modulePath,
+  normalizePage,
+  recordName,
+  titleCase,
+} from '../lib/crm';
 
 const menuClass = 'crm-menu-item';
 export default function TopBar({ toggleSidebar, sidebarHidden = false, showSidebar }) {
@@ -170,6 +177,29 @@ export default function TopBar({ toggleSidebar, sidebarHidden = false, showSideb
       canWriteModule(user, module) &&
       ['leads', 'contacts', 'accounts', 'deals', 'tasks', 'meetings', 'calls'].includes(module.key),
   );
+  const quickLinks = [
+    { label: 'Overview', to: '/dashboard', show: true },
+    {
+      label: 'Leads',
+      to: '/dashboard/leads',
+      show: canManage(user) || modules.some((module) => module.key === 'leads'),
+    },
+    {
+      label: 'Pipeline',
+      to: '/dashboard/pipelines',
+      show: canManage(user) || modules.some((module) => module.key === 'deals'),
+    },
+    {
+      label: 'Forecast',
+      to: '/dashboard/forecasts',
+      show: canManage(user) || modules.some((module) => module.key === 'deals'),
+    },
+    { label: 'Insights', to: '/dashboard/analytics', show: true },
+  ].filter((item) => item.show);
+  const isQuickLinkActive = (to) =>
+    to === '/dashboard'
+      ? location.pathname === '/dashboard' || location.pathname === '/dashboard/'
+      : location.pathname === to || location.pathname.startsWith(to + '/');
   const signOut = () => {
     logout();
     navigate('/login');
@@ -197,6 +227,18 @@ export default function TopBar({ toggleSidebar, sidebarHidden = false, showSideb
         )}
         <span className="font-medium truncate">{currentLabel}</span>
       </div>
+      <nav className="crm-topbar-nav" aria-label="Workspace shortcuts">
+        {quickLinks.map((item) => (
+          <Link
+            key={item.to}
+            to={item.to}
+            className={'crm-topbar-link' + (isQuickLinkActive(item.to) ? ' is-active' : '')}
+            aria-current={isQuickLinkActive(item.to) ? 'page' : undefined}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
       <div className="flex items-center gap-1 sm:gap-2">
         <div className="crm-global-search">
           <Search size={15} />

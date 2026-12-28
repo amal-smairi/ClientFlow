@@ -1,0 +1,445 @@
+:root {
+  --crm-canvas: #f6faf8;
+  --crm-surface: #ffffff;
+  --crm-nested: #e8f3ee;
+  --crm-text: #10281f;
+  --crm-muted: #5a7067;
+  --crm-border: #d8e8e0;
+  --crm-accent: #d5f2e4;
+  --crm-accent-text: #047857;
+  --crm-action: #059669;
+  --crm-action-text: #ffffff;
+  --crm-focus: #059669;
+  --crm-link: #047857;
+  --crm-sidebar: #064e3b;
+  --crm-sidebar-text: #ecfdf5;
+  --crm-sidebar-muted: #a9b4c8;
+  --crm-warm: #a7f3d0;
+  --crm-chart-bar: #059669;
+  --crm-chart-palette: #064e3b, #047857, #10b981, #6ee7b7, #a7f3d0;
+  --radius-cards: 8px;
+  --radius-inputs: 8px;
+  --radius-buttons: 8px;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--crm-text);
+  background: var(--crm-canvas);
+}
+
+:root.dark {
+  --crm-canvas: #10281f;
+  --crm-surface: #16372a;
+  --crm-nested: #1e4937;
+  --crm-text: #ecfdf5;
+  --crm-muted: #a9b4c8;
+  --crm-border: #315b49;
+  --crm-accent: #245b43;
+  --crm-accent-text: #ecfdf5;
+  --crm-action: #10b981;
+  --crm-action-text: #10281f;
+  --crm-focus: #6ee7b7;
+  --crm-link: #a7f3d0;
+  color-scheme: dark;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--crm-text);
+  background: var(--crm-canvas);
+  font-style: normal;
+}
+
+h1,
+h2 {
+  font-family: Inter, system-ui, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.crm-sidebar {
+  background: var(--crm-sidebar);
+  border-color: rgb(255 255 255 / 12%);
+  color: var(--crm-sidebar-text);
+}
+
+.crm-sidebar-brand,
+.crm-sidebar-footer,
+.crm-teamspace,
+.crm-system-nav {
+  border-color: rgb(255 255 255 / 12%);
+}
+
+.crm-sidebar-brand a,
+.crm-nav-group-title,
+.crm-nav-link,
+.crm-nav-link:hover,
+.crm-nav-link > svg,
+.crm-nav-link:hover > svg,
+.crm-teamspace,
+.crm-sidebar-footer,
+.crm-sidebar-footer .crm-muted {
+  color: var(--crm-sidebar-text);
+}
+
+.crm-brand-mark {
+  color: var(--crm-sidebar-text);
+}
+
+.crm-nav-group-title,
+.crm-sidebar-footer .crm-muted {
+  color: var(--crm-sidebar-muted);
+}
+
+.crm-nav-link {
+  border-radius: 8px;
+}
+
+.crm-nav-link:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.crm-nav-active,
+.crm-nav-active:hover {
+  background: #059669;
+  color: #ffffff;
+}
+
+.crm-nav-active > svg {
+  color: #ffffff;
+}
+
+.crm-nav-search {
+  border-color: rgb(255 255 255 / 12%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 6%);
+  color: var(--crm-sidebar-muted);
+}
+
+.crm-nav-search input {
+  color: var(--crm-sidebar-text);
+}
+
+.crm-nav-search input::placeholder {
+  color: var(--crm-sidebar-muted);
+}
+
+.crm-sidebar .crm-badge {
+  background: rgb(255 255 255 / 12%);
+  color: var(--crm-sidebar-text);
+}
+
+.crm-mobile-close {
+  border-radius: 8px;
+  background: #064e3b;
+  color: #ecfdf5;
+}
+
+.crm-shell-main,
+.crm-main {
+  background: var(--crm-canvas);
+}
+
+.crm-topbar {
+  border-color: var(--crm-border);
+  background: rgb(255 255 255 / 96%);
+}
+
+.crm-topbar-link.is-active {
+  background: var(--crm-accent);
+  color: var(--crm-accent-text);
+}
+
+.crm-topbar-link {
+  color: var(--crm-muted);
+}
+
+.crm-topbar-link:hover {
+  background: var(--crm-nested);
+  color: var(--crm-text);
+}
+
+.crm-topbar > div:first-child > span {
+  color: var(--crm-muted);
+}
+
+.crm-topbar-nav,
+.crm-global-search,
+.crm-icon-button {
+  color: var(--crm-muted);
+}
+
+.crm-global-search {
+  border-radius: 8px;
+  background: var(--crm-nested);
+}
+
+.crm-global-search:focus-within {
+  border-color: var(--crm-focus);
+  background: var(--crm-surface);
+}
+
+.crm-profile-button,
+.crm-icon-button {
+  border-radius: 8px;
+}
+
+.crm-button,
+.btn-primary,
+.crm-card,
+.glass-card,
+.crm-modal,
+.crm-input,
+.input-field,
+.crm-select,
+.crm-dropdown,
+.crm-search-panel {
+  border-radius: 8px;
+}
+
+.crm-button-primary,
+.btn-primary {
+  border-color: transparent;
+  background: var(--crm-action);
+  color: var(--crm-action-text);
+}
+
+.crm-button-primary:hover,
+.btn-primary:hover {
+  background: #047857;
+  color: #ffffff;
+}
+
+.crm-button-secondary {
+  border-color: var(--crm-border);
+  background: var(--crm-surface);
+  color: var(--crm-text);
+}
+
+.crm-button-secondary:hover,
+.crm-button-ghost:hover,
+.crm-icon-button:hover {
+  background: var(--crm-nested);
+  color: var(--crm-text);
+}
+
+.crm-input,
+.input-field,
+.crm-select {
+  border-color: var(--crm-border);
+  background: var(--crm-surface);
+  color: var(--crm-text);
+}
+
+.crm-input:focus,
+.input-field:focus,
+.crm-select:focus {
+  border-color: var(--crm-focus);
+  box-shadow: 0 0 0 3px rgb(5 150 105 / 20%);
+}
+
+.crm-input::placeholder {
+  color: var(--crm-muted);
+  opacity: 1;
+}
+
+.crm-card,
+.glass-card,
+.crm-home-controls,
+.crm-home-action,
+.crm-overview-metric,
+.crm-overview-chart,
+.crm-stat-grid > a,
+.crm-dropdown,
+.crm-search-panel,
+.crm-public-header,
+.crm-public-footer,
+.crm-product-preview {
+  border-color: var(--crm-border);
+  background: var(--crm-surface);
+  border-radius: 8px;
+}
+
+.crm-home-eyebrow,
+.crm-home-section-heading p,
+.crm-overview-chart-heading p,
+.crm-overview-context,
+.crm-overview-currency,
+.crm-overview-metric-label,
+.crm-home-action-copy small,
+.crm-home-action-arrow {
+  color: var(--crm-muted);
+}
+
+.crm-home-controls,
+.crm-home-quick-actions,
+.crm-home-action:hover,
+.crm-overview-metric:hover {
+  background: var(--crm-nested);
+}
+
+.crm-home-controls,
+.crm-home-quick-actions {
+  border-color: var(--crm-border);
+  border-radius: 8px;
+}
+
+.crm-home-controls label,
+.crm-home-grid .crm-stat-grid > a > p:first-child,
+.crm-home-grid .crm-stat-grid > a > span,
+.crm-overview-metric-link svg {
+  color: var(--crm-muted);
+}
+
+.crm-home-action {
+  border-color: var(--crm-border);
+  border-radius: 8px;
+  background: var(--crm-surface);
+  color: var(--crm-text);
+}
+
+.crm-home-action.is-primary {
+  border-color: var(--crm-border);
+  background: var(--crm-accent);
+}
+
+.crm-home-action-icon {
+  border-radius: 8px;
+  background: var(--crm-accent);
+  color: var(--crm-accent-text);
+}
+
+.crm-home-action:hover {
+  border-color: var(--crm-focus);
+  color: var(--crm-text);
+}
+
+.crm-home-action.is-primary,
+.crm-overview-metric-link,
+.crm-overview-chart-link {
+  color: var(--crm-link);
+}
+
+.crm-home-section-heading h2,
+.crm-overview-chart-heading h3,
+.crm-home-action-copy strong,
+.crm-overview-currency strong {
+  color: var(--crm-text);
+}
+
+.crm-home-grid .crm-card > .crm-panel h2 {
+  color: var(--crm-text);
+}
+
+.crm-heading,
+.crm-public-display,
+.crm-public-heading {
+  font-family: Inter, system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.crm-heading {
+  color: var(--crm-text);
+}
+
+.crm-public-lead,
+.crm-public-eyebrow,
+.crm-page-header p {
+  color: var(--crm-muted);
+}
+
+.crm-badge,
+.crm-badge-accent {
+  border-radius: 9999px;
+}
+
+.crm-badge {
+  border-color: var(--crm-border);
+  background: var(--crm-nested);
+  color: var(--crm-text);
+}
+
+.crm-badge-accent {
+  border-color: transparent;
+  background: var(--crm-accent);
+  color: var(--crm-accent-text);
+}
+
+.crm-table,
+.crm-table th {
+  background: var(--crm-surface);
+}
+
+.crm-table th {
+  color: var(--crm-muted);
+}
+
+.crm-table th,
+.crm-table td,
+.crm-pagination,
+.crm-tabs,
+.crm-notification-row {
+  border-color: var(--crm-border);
+}
+
+.crm-table tbody tr:hover {
+  background: var(--crm-nested);
+}
+
+.crm-table tbody tr.crm-table-row-selected,
+.crm-table tbody tr.crm-table-row-selected:hover {
+  background: var(--crm-accent);
+}
+
+.crm-table a,
+a:not(.crm-nav-link):not(.crm-button):not(.btn-primary):not(.crm-search-result):not(.crm-skip-link):not(.text-inherit) {
+  color: var(--crm-link);
+}
+
+.crm-tab[aria-selected='true'] {
+  background: var(--crm-accent);
+  color: var(--crm-accent-text);
+}
+
+.crm-notice {
+  border-radius: 8px;
+  background: var(--crm-accent);
+  color: var(--crm-accent-text);
+}
+
+.crm-modal-backdrop {
+  background: rgb(6 30 22 / 48%);
+}
+
+.crm-product-preview-sidebar {
+  border-color: var(--crm-border);
+  background: var(--crm-nested);
+}
+
+.crm-avatar,
+.crm-notification-count {
+  border-radius: 9999px;
+}
+
+.crm-notification-unread {
+  border-left-color: var(--crm-action);
+  background: var(--crm-accent);
+}
+
+button:not(.crm-avatar):not(.crm-badge),
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  border-radius: 8px;
+}
+
+[class*='rounded-']:not(.rounded-full) {
+  border-radius: 8px !important;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) {
+    color-scheme: light;
+  }
+}

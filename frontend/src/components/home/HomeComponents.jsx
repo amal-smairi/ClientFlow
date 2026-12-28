@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Briefcase,
+  ArrowRight,
   CalendarDays,
   ListTodo,
   Maximize2,
@@ -23,6 +24,8 @@ import {
 import { canWriteModule, formatValue, recordName, titleCase } from '../../lib/crm';
 import { dateKeyInZone, displayDateTime } from '../../lib/dates';
 import { HOME_COMPONENTS, loadPersonalRecords } from './homeModel';
+
+const HomeOverviewCharts = lazy(() => import('./HomeOverviewCharts'));
 
 function useHomeLoad(loader, refresh) {
   const [state, setState] = useState({ loading: true, data: null, error: '', updatedAt: null });
@@ -82,11 +85,14 @@ function ComponentHeader({ title, Icon, loading, onRefresh, onExpand, onRemove, 
 export function HomeOverview({ organization, refresh, onRemove, removing }) {
   const [expanded, setExpanded] = useState(false);
   const loader = useCallback(async () => {
-    const data = await getDashboardAnalytics({ currency: organization?.currency });
+    const data = await getDashboardAnalytics({
+      currency: organization?.currency,
+      timezone: organization?.timeZone,
+    });
     if (!data || typeof data !== 'object' || Array.isArray(data))
       throw new Error('The company overview returned an invalid response. Refresh to retry.');
     return data;
-  }, [organization?.currency]);
+  }, [organization?.currency, organization?.timeZone]);
   const state = useHomeLoad(loader, refresh);
   const data = state.data;
   const errors = [
@@ -111,40 +117,77 @@ export function HomeOverview({ organization, refresh, onRemove, removing }) {
     },
     { label: 'Revenue', value: data?.totalRevenue, to: 'reports', money: true },
   ];
+  const salesTrend = Array.isArray(data?.salesTrend)
+    ? data.salesTrend.map((point) => ({
+        ...point,
+        sales: point.sales == null ? null : Number(point.sales),
+      }))
+    : [];
+  const hasSalesTrend = salesTrend.some((point) => Number.isFinite(point.sales));
   const body = (
     <>
-      <p className="crm-muted text-xs px-6">
-        Totals reflect the company records and fields your current permissions allow. Revenue uses{' '}
-        {organization?.currency || 'INR'}.
-      </p>
+      <div className="crm-overview-context">
+        <span>Company-wide activity visible to your role</span>
+        <span className="crm-overview-currency">
+          Reporting currency <strong>{data?.currency || organization?.currency || 'INR'}</strong>
+        </span>
+      </div>
       {errors.length > 0 && (
-        <div className="px-6">
-          <ErrorMessage retry={state.retry}>{[...new Set(errors)].join(' ')}</ErrorMessage>
+        <div className="crm-overview-errors">
+          <ErrorMessage retry={state.retry}>
+            {[...new Set(errors.map((item) => (typeof item === 'string' ? item : item.message)))].join(
+              ' ',
+            )}
+          </ErrorMessage>
         </div>
       )}
       {state.loading ? (
         <Loading label="Refreshing company overview…" />
       ) : (
-        <div className="crm-stat-grid p-6 pt-3">
-          {stats.map((metric) => (
-            <Link
-              key={metric.label}
-              to={'/dashboard/' + metric.to}
-              className="rounded-2xl p-5 text-inherit"
-              style={{ background: 'var(--crm-surface)' }}
-            >
-              <p className="crm-muted text-sm mb-3">{metric.label}</p>
-              <p className="crm-stat-value mb-2">
-                {metric.value == null
-                  ? '—'
-                  : metric.money
-                    ? formatValue(metric.value, { type: 'currency' }, organization?.currency)
-                    : metric.value.toLocaleString()}
-              </p>
-              <span className="crm-muted text-xs">View {metric.label.toLowerCase()}</span>
-            </Link>
-          ))}
-        </div>
+        <>
+          <div className="crm-stat-grid crm-overview-metrics">
+            {stats.map((metric) => (
+              <Link
+                key={metric.label}
+                to={'/dashboard/' + metric.to}
+                className="crm-overview-metric"
+                aria-label={`View ${metric.label.toLowerCase()}`}
+              >
+                <span className="crm-overview-metric-label">{metric.label}</span>
+                <span className="crm-stat-value">
+                  {metric.value == null
+                    ? '—'
+                    : metric.money
+                      ? formatValue(
+                          metric.value,
+                          { type: 'currency' },
+                          data?.currency || organization?.currency,
+                        )
+                      : Number(metric.value).toLocaleString()}
+                </span>
+                <span className="crm-overview-metric-link">
+                  View {metric.label.toLowerCase()}
+                  <ArrowRight size={13} />
+                </span>
+              </Link>
+            ))}
+          </div>
+          <Suspense
+            fallback={
+              <div className="crm-overview-charts" role="status">
+                <div className="crm-overview-chart crm-overview-chart-loading">Loading revenue trend…</div>
+                <div className="crm-overview-chart crm-overview-chart-loading">Loading pipeline…</div>
+              </div>
+            }
+          >
+            <HomeOverviewCharts
+              salesTrend={salesTrend}
+              hasSalesTrend={hasSalesTrend}
+              dealDistribution={data?.dealDistribution}
+              currency={data?.currency || organization?.currency || 'INR'}
+            />
+          </Suspense>
+        </>
       )}
       {state.updatedAt && (
         <p className="crm-muted text-xs px-6 pb-5 mb-0">

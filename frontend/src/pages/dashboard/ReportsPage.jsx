@@ -380,7 +380,7 @@ export default function ReportsPage() {
                       <Bar
                         dataKey={numericColumn.key}
                         name={numericColumn.label}
-                        fill="#d3a38c"
+                        fill="#059669"
                         radius={[6, 6, 0, 0]}
                       />
                     </BarChart>

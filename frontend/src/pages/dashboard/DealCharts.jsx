@@ -66,7 +66,7 @@ export function PipelineChart({ deals }) {
               }}
               formatter={(value) => [`$${value.toLocaleString()}`, 'Value']}
             />
-            <Bar dataKey="value" fill="#6366F1" radius={[4, 4, 0, 0]} barSize={40} />
+            <Bar dataKey="value" fill="#059669" radius={[4, 4, 0, 0]} barSize={40} />
           </BarChart>
         </ResponsiveContainer>
       </div>

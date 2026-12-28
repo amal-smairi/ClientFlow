@@ -1,6 +1,17 @@
 import { useState } from 'react';
-import { LayoutGrid, Plus, RefreshCw } from 'lucide-react';
+import {
+  ArrowRight,
+  Briefcase,
+  CalendarDays,
+  LayoutGrid,
+  Plus,
+  RefreshCw,
+  UserPlus,
+  Users,
+} from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useWorkspace } from '../../context/WorkspaceContext';
+import { canWriteModule } from '../../lib/crm';
 import {
   Badge,
   Button,
@@ -40,6 +51,15 @@ export default function HomePage() {
     layout.loading || layout.saving || !layout.loaded || layout.conflicted || guideSaving;
   const components =
     preferences.view === 'CLASSIC' ? DEFAULT_HOME_PREFERENCES.components : preferences.components;
+  const quickActions = [
+    { key: 'leads', label: 'Add a lead', detail: 'Capture a new prospect', Icon: UserPlus },
+    { key: 'deals', label: 'Create a deal', detail: 'Open an opportunity', Icon: Briefcase },
+    { key: 'contacts', label: 'Add a contact', detail: 'Grow a relationship', Icon: Users },
+    { key: 'meetings', label: 'Schedule a meeting', detail: 'Plan the next conversation', Icon: CalendarDays },
+  ].filter((action) => {
+    const module = modules.find((item) => item.key === action.key);
+    return module && canWriteModule(user, module);
+  });
   const saveLayout = async (ordered) => {
     if (await layout.save({ view: 'PERSONAL', components: ordered })) setEditing(false);
   };
@@ -48,7 +68,13 @@ export default function HomePage() {
     setRefresh((value) => value + 1);
   };
   return (
-    <div className="crm-page">
+    <div className="crm-page crm-home-page">
+      <div className="crm-home-eyebrow">
+        <span className="crm-home-eyebrow-mark" aria-hidden="true" />
+        <span>CRM workspace</span>
+        <span aria-hidden="true">/</span>
+        <span>Overview</span>
+      </div>
       <PageHeader
         title={
           greeting(organization?.timeZone || 'Asia/Kolkata') +
@@ -56,7 +82,7 @@ export default function HomePage() {
           (user?.fullName?.split(' ')[0] || user?.username || 'there') +
           '.'
         }
-        description="Your CRM Home, with personal activity lists and the company information you can access."
+        description="Your team’s sales, pipeline and next actions in one view."
       >
         <Badge>{organization?.name || user?.companyName || 'Your workspace'}</Badge>
         <Button onClick={refreshHome} disabled={guideSaving || layout.saving}>
@@ -64,7 +90,7 @@ export default function HomePage() {
           Refresh Home
         </Button>
       </PageHeader>
-      <div className="crm-toolbar justify-between">
+      <div className="crm-toolbar crm-home-controls justify-between">
         <label className="flex items-center gap-3 text-sm font-medium">
           <LayoutGrid size={17} />
           <span>Home view</span>
@@ -92,6 +118,33 @@ export default function HomePage() {
           </Button>
         </div>
       </div>
+      <section className="crm-home-quick-actions" aria-labelledby="home-quick-actions-title">
+        <div className="crm-home-section-heading">
+          <div>
+            <h2 id="home-quick-actions-title">Quick actions</h2>
+            <p>Move today’s work forward</p>
+          </div>
+          <Button to="/dashboard/workqueue" variant="ghost">
+            Open work queue <ArrowRight size={15} />
+          </Button>
+        </div>
+        <div className="crm-home-action-list">
+          {quickActions.map(({ key, label, detail, Icon }, index) => (
+            <Link
+              key={key}
+              className={'crm-home-action' + (index === 0 ? ' is-primary' : '')}
+              to={'/dashboard/' + key + '/create'}
+            >
+              <span className="crm-home-action-icon"><Icon size={17} /></span>
+              <span className="crm-home-action-copy">
+                <strong>{label}</strong>
+                <small>{detail}</small>
+              </span>
+              <ArrowRight size={15} className="crm-home-action-arrow" />
+            </Link>
+          ))}
+        </div>
+      </section>
       {!editing && layout.error && (
         <ErrorMessage>
           {layout.error}
@@ -123,7 +176,10 @@ export default function HomePage() {
                   : 'This layout belongs to your user account. Component data always respects current record and field permissions.'}
               </p>
               {components.length ? (
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-5" aria-label="Home components">
+                <div
+                  className="grid grid-cols-1 xl:grid-cols-2 gap-5 crm-home-grid"
+                  aria-label="Home components"
+                >
                   {components.map((id) =>
                     id === 'overview' ? (
                       <HomeOverview
