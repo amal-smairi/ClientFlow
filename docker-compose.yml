@@ -19,6 +19,9 @@ x-java-environment: &java-environment
   CRM_KAFKA_CONSUMER_ENABLED: "true"
   JAVA_TOOL_OPTIONS: -XX:InitialRAMPercentage=20.0 -XX:MaxRAMPercentage=60.0
 
+
+
+
 x-java-service: &java-service
   profiles: ["crm"]
   build: *java-build
@@ -174,6 +177,9 @@ services:
     environment:
       <<: *java-environment
       CRM_ANALYTICS_DB_URL: jdbc:mysql://mysql:3306/analytics_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+
+
+
 
   workflow-service:
     <<: *java-service
